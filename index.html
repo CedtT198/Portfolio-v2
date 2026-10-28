@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedric — Software Developer</title>
+  <meta name="description" content="Cedric's software portfolio: multi-tenant identity infrastructure, backend systems, and fintech foundations." />
+  <meta name="author" content="Cedric" />
+  <meta name="theme-color" content="#0b0e10" />
+  <meta property="og:title" content="Cedric — Software Developer" />
+  <meta property="og:description" content="Software developer building identity infrastructure and backend systems." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Cedric",
+    "jobTitle": "Software Developer",
+    "description": "Software developer building identity infrastructure and backend systems.",
+    "sameAs": ["https://github.com/CedtT198"],
+    "knowsAbout": ["TypeScript", "NestJS", "Java", "Spring Boot", "PostgreSQL", "OAuth 2.0", "OpenID Connect", "Docker"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#top" aria-label="back to top">cedric<span>:~$</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">./about</a>
+        <a href="#skills">./skills</a>
+        <a href="#projects">./projects</a>
+        <a href="#terminal" class="hide-sm-nav">./terminal</a>
+        <a href="#contact">./contact</a>
+      </nav>
+      <a class="resume-btn hide-sm-btn" href="#contact">contact ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top">
+      <p class="hero-prompt">
+        <span class="hp-user">cedric</span><span class="hp-dim">:~$ </span><span class="js-type" data-text="whoami"></span><span class="cursor" aria-hidden="true"></span>
+      </p>
+      <h1 class="hero-name hero-reveal" style="--d:.05s">Cedric</h1>
+      <p class="hero-role hero-reveal" style="--d:.15s">Software Developer <span class="sep">·</span> Backend &amp; Identity</p>
+      <p class="hero-tagline hero-reveal" style="--d:.25s">
+        I build backend systems that help applications handle identity, access, and data reliably. Lately I’ve been working on a multi-tenant OAuth / OpenID Connect platform and a fintech ledger foundation.
+      </p>
+      <div class="hero-chips hero-reveal" style="--d:.35s">
+        <span class="chip chip-accent"><span class="pulse-dot" aria-hidden="true"></span>building in public</span>
+        <span class="chip">TypeScript · NestJS · Java</span>
+        <span class="chip">PostgreSQL · Docker</span>
+      </div>
+      <div class="hero-cta hero-reveal" style="--d:.45s">
+        <a class="btn btn-accent" href="#projects">view projects →</a>
+        <a class="btn" href="#contact">get in touch</a>
+      </div>
+    </section>
+
+    <!-- ============ 01 · DESCRIPTION ============ -->
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <span class="section-kicker">// 01</span>
+        <h2 class="section-title">ABOUT</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <p class="about-p reveal">I’m a developer interested in the foundations behind modern applications: authentication, authorization, data integrity, and the infrastructure that keeps services running.</p>
+      <p class="about-p reveal">My current work spans IDLink, a multi-tenant identity platform built around OAuth 2.0 / OpenID Connect, and WalletCore, an early-stage fintech backend and local development stack. I enjoy turning complex requirements into clear boundaries, practical APIs, and maintainable systems.</p>
+      <div class="history reveal"><p class="history-cmd">$ focus --current</p><ol>
+        <li><span class="h-idx">01</span><span class="h-date">IDLink</span><span class="h-text">Identity as a service · OAuth 2.0 / OIDC · multi-tenant access</span></li>
+        <li><span class="h-idx">02</span><span class="h-date">WalletCore</span><span class="h-text">Fintech backend foundation · Java · PostgreSQL · Redis · Kafka</span></li>
+        <li><span class="h-idx">03</span><span class="h-date">Practice</span><span class="h-text">Testing, containers, secure defaults, and delivery automation</span></li>
+      </ol></div>
+    </section>
+
+    <!-- ============ 02 · OPTIONS ============ -->
+    <section class="section container" id="skills">
+      <div class="section-head reveal">
+        <span class="section-kicker">// 02</span>
+        <h2 class="section-title">TOOLKIT</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <div class="skills-table reveal">
+        <div class="skill-row"><span class="skill-flag">--languages</span><span class="skill-list">TypeScript · Java · SQL</span></div>
+        <div class="skill-row"><span class="skill-flag">--backend</span><span class="skill-list">NestJS · Spring Boot · REST APIs · OAuth 2.0 · OpenID Connect</span></div>
+        <div class="skill-row"><span class="skill-flag">--data</span><span class="skill-list">PostgreSQL · Drizzle ORM · Redis · Kafka · Flyway</span></div>
+        <div class="skill-row"><span class="skill-flag">--delivery</span><span class="skill-list">Docker Compose · GitHub Actions · Maven · Jest · Testcontainers</span></div>
+      </div>
+      <p class="skills-footnote reveal"># tools and technologies reflected in the projects below</p>
+    </section>
+
+    <!-- ============ 03 · EXAMPLES ============ -->
+    <section class="section container" id="projects">
+      <div class="section-head reveal">
+        <span class="section-kicker">// 03</span>
+        <h2 class="section-title">PROJECTS</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <div class="projects-grid">
+        <article class="twindow project-card reveal"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/IDLink</span></div><div class="term-body"><p class="cmd-line">$ idlink --info</p><p class="project-desc">A multi-tenant identity platform for applications. A NestJS API manages developer and end-user identities, tenant membership, app roles, provider configuration, and audit records while Ory Hydra handles OAuth 2.0 / OpenID Connect protocol flows.</p><div class="project-tags"><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">Ory Hydra</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span></div><p class="project-takeaway"># focus: clear tenant boundaries and delegated identity protocols</p><p class="project-footer"><a class="src-link" href="https://github.com/CedtT198/IDLink" target="_blank" rel="noopener noreferrer">view source →</a></p></div></article>
+        <article class="twindow project-card reveal" style="--d:.07s"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/WalletCore</span></div><div class="term-body"><p class="cmd-line">$ walletcore --info</p><p class="project-desc">An early fintech backend foundation for a double-entry ledger. The repository brings together a Spring Boot API, PostgreSQL schema migrations, a Docker-based PostgreSQL / Redis / Kafka development stack, and CI with integration-test infrastructure.</p><div class="project-tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Kafka</span><span class="tag">Testcontainers</span></div><p class="project-takeaway"># focus: dependable local infrastructure and integration testing</p><p class="project-footer"><span class="skill-note">Local project — add a repository link when published</span></p></div></article>
+      </div>
+      <p class="projects-footnote reveal"># browse more work on <a href="https://github.com/CedtT198" target="_blank" rel="noopener noreferrer">GitHub →</a></p>
+    </section>
+
+    <!-- ============ 04 · TERMINAL (interactive) ============ -->
+    <section class="section container" id="terminal">
+      <div class="section-head reveal">
+        <span class="section-kicker">// 04</span>
+        <h2 class="section-title">TERMINAL</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <div class="twindow terminal-live reveal">
+        <div class="term-bar">
+          <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="term-title">guest@cedric.dev — bash</span>
+        </div>
+        <div class="term-output" id="term-output" role="log" aria-live="polite">
+          <noscript><p class="t-dim">JavaScript is off — the terminal stays asleep, but everything else on this page works fine.</p></noscript>
+        </div>
+        <div class="term-input-row">
+          <label class="term-prompt" for="term-input">guest@cedric:~$</label>
+          <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Type a command and press enter" />
+        </div>
+      </div>
+      <p class="term-hint reveal"># tip: type <code>help</code> and press enter — it actually works</p>
+    </section>
+
+    <!-- ============ 05 · CONTACT ============ -->
+    <section class="section container" id="contact">
+      <div class="section-head reveal">
+        <span class="section-kicker">// 05</span>
+        <h2 class="section-title">CONTACT</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </div>
+      <p class="contact-lede reveal">For software engineering opportunities, collaboration, or project questions, get in touch.</p>
+      <div class="contact-links reveal">
+        <!-- EDIT: replace these sample links with your real contact details -->
+        <a class="contact-row" href="mailto:your.email@example.com"><span class="contact-key">email</span><span class="contact-val">your.email@example.com</span><span class="contact-arrow" aria-hidden="true">→</span></a>
+        <a class="contact-row" href="https://github.com/CedtT198" target="_blank" rel="noopener noreferrer"><span class="contact-key">github</span><span class="contact-val">github.com/CedtT198</span><span class="contact-arrow" aria-hidden="true">→</span></a>
+        <a class="contact-row" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener noreferrer"><span class="contact-key">linkedin</span><span class="contact-val">linkedin.com/in/yourname</span><span class="contact-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="contact-cta reveal"><p class="cta-cmd" aria-hidden="true">$ mail -s "hello" your.email@example.com</p><a class="btn btn-accent btn-big" href="mailto:your.email@example.com?subject=Hello">say hello →</a></div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer container">
+    <p class="footer-line">© <span id="year">2026</span> Cedric · built from scratch — no frameworks, no trackers, just files</p>
+    <p class="footer-exit" aria-hidden="true">$ exit 0</p>
+  </footer>
+
+  <!-- ============ STATUS BAR (vim-style, fixed bottom) ============ -->
+  <div class="statusbar" role="status" aria-label="status bar">
+    <div class="sb-side">
+      <span class="sb-open"><span class="pulse-dot" aria-hidden="true"></span>project-focused</span>
+      <span class="sb-sep" aria-hidden="true">│</span>
+      <span class="sb-mode" id="sb-mode">NORMAL</span>
+      <span class="sb-sep" aria-hidden="true">│</span>
+      <span class="sb-path">~/portfolio</span>
+      <span class="sb-sep hide-sm" aria-hidden="true">│</span>
+      <span class="sb-section hide-sm">§ <span id="sb-section">~</span></span>
+    </div>
+    <div class="sb-side">
+      <span class="hide-sm">cedric</span>
+      <span class="sb-sep hide-sm" aria-hidden="true">│</span>
+      <span class="hide-sm">UTF-8</span>
+      <span class="sb-sep hide-sm" aria-hidden="true">│</span>
+      <span class="sb-clock" id="sb-clock">--:--:--</span>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
