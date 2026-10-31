@@ -31,6 +31,21 @@
 .ptab.active .ptab-cmd { color: var(--accent); }
 .ptab.active .ptab-count { border-color: var(--accent-soft); color: var(--accent); }
 
+/* ---------- personal tab: red accent ---------- */
+#tab-perso {
+  --red:      #e5534b;
+  --red-soft: rgba(229, 83, 75, .45);
+  --red-bg:   rgba(229, 83, 75, .08);
+  color: var(--red);
+  border-color: rgba(229, 83, 75, .3);
+}
+#tab-perso .ptab-cmd { color: var(--red); opacity: .6; }
+#tab-perso .ptab-count { color: var(--red); border-color: rgba(229, 83, 75, .3); }
+#tab-perso:hover { color: var(--red); border-color: var(--red-soft); background: var(--red-bg); }
+#tab-perso.active { color: var(--red); border-color: var(--red); background: rgba(229, 83, 75, .14); }
+#tab-perso.active .ptab-cmd { color: var(--red); opacity: 1; }
+#tab-perso.active .ptab-count { color: var(--red); border-color: var(--red-soft); }
+
 .projects-panel[hidden] { display: none; }
 .projects-panel { animation: panel-in .35s ease; }
 @keyframes panel-in {
