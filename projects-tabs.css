@@ -1,0 +1,54 @@
+/* ============================================================
+   Projects tabs (professional / personal)
+   loaded after styles.css, reuses its design tokens
+   ============================================================ */
+
+.project-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 22px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 14px;
+}
+
+.ptab {
+  font: inherit; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 6px;
+  color: var(--text-dim); background: transparent;
+  border: 1px solid var(--border);
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+.ptab:hover { border-color: #3a444c; color: var(--text-bright); background: rgba(255, 255, 255, .02); }
+.ptab .ptab-cmd { color: var(--text-faint); }
+.ptab .ptab-count {
+  font-size: 11px; padding: 0 7px; border-radius: 10px;
+  border: 1px solid var(--border); color: var(--text-faint);
+}
+
+.ptab.active {
+  color: var(--accent); border-color: var(--accent-soft); background: var(--accent-bg);
+}
+.ptab.active .ptab-cmd { color: var(--accent); }
+.ptab.active .ptab-count { border-color: var(--accent-soft); color: var(--accent); }
+
+.projects-panel[hidden] { display: none; }
+.projects-panel { animation: panel-in .35s ease; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.panel-note { color: var(--text-faint); font-size: 13px; margin: 0 2px 18px; }
+
+@media (max-width: 480px) {
+  .ptab { flex: 1; justify-content: center; padding: 9px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-panel { animation: none; }
+}
+
+@media print {
+  .project-tabs { display: none !important; }
+  .projects-panel[hidden] { display: block !important; }
+}
