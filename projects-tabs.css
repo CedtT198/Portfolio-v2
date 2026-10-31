@@ -20,31 +20,19 @@
 }
 .ptab:hover { border-color: #3a444c; color: var(--text-bright); background: rgba(255, 255, 255, .02); }
 .ptab .ptab-cmd { color: var(--text-faint); }
+
+/* count badge: red background, white text */
 .ptab .ptab-count {
-  font-size: 11px; padding: 0 7px; border-radius: 10px;
-  border: 1px solid var(--border); color: var(--text-faint);
+  font-size: 11px; font-weight: 700; line-height: 1.5;
+  min-width: 20px; text-align: center;
+  padding: 0 7px; border-radius: 10px;
+  background: #e5534b; color: #fff; border: 0;
 }
 
 .ptab.active {
   color: var(--accent); border-color: var(--accent-soft); background: var(--accent-bg);
 }
 .ptab.active .ptab-cmd { color: var(--accent); }
-.ptab.active .ptab-count { border-color: var(--accent-soft); color: var(--accent); }
-
-/* ---------- personal tab: red accent ---------- */
-#tab-perso {
-  --red:      #e5534b;
-  --red-soft: rgba(229, 83, 75, .45);
-  --red-bg:   rgba(229, 83, 75, .08);
-  color: var(--red);
-  border-color: rgba(229, 83, 75, .3);
-}
-#tab-perso .ptab-cmd { color: var(--red); opacity: .6; }
-#tab-perso .ptab-count { color: var(--red); border-color: rgba(229, 83, 75, .3); }
-#tab-perso:hover { color: var(--red); border-color: var(--red-soft); background: var(--red-bg); }
-#tab-perso.active { color: var(--red); border-color: var(--red); background: rgba(229, 83, 75, .14); }
-#tab-perso.active .ptab-cmd { color: var(--red); opacity: 1; }
-#tab-perso.active .ptab-count { color: var(--red); border-color: var(--red-soft); }
 
 .projects-panel[hidden] { display: none; }
 .projects-panel { animation: panel-in .35s ease; }
