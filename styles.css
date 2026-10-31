@@ -288,30 +288,27 @@ section[id] { scroll-margin-top: 72px; }
 
 /* ---------- 02 · options (skills) ---------- */
 .skills-table {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;                       /* les séparateurs = le fond visible entre les cases */
-  background: var(--border-dim);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  background: var(--bg-panel);
   overflow: hidden;
-  max-width: none;                /* plus de limite à 66ch */
+  max-width: none;               /* plus de limite à 66ch : le tableau prend toute la largeur */
+  width: 100%;
 }
 .skill-row {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 14px;
-  padding: 16px 22px;
-  background: var(--bg-panel);
+  grid-template-columns: 200px 1fr;   /* nom fixe à gauche, liste qui remplit le reste */
+  gap: 24px;
+  padding: 15px 24px;
   transition: background .15s ease;
 }
-.skill-row:hover { background: var(--bg-raised); }  /* après .skill-row pour garder l'effet hover */
+.skill-row:hover { background: var(--bg-raised); }
+.skill-row + .skill-row { border-top: 1px solid var(--border-dim); }
 .skill-flag { color: var(--accent); font-weight: 500; font-size: 14px; }
 .skill-list { color: var(--text-dim); font-size: 13.5px; line-height: 1.7; }
 .skill-note { color: var(--text-faint); }
 .skills-footnote { color: var(--text-faint); font-size: 13px; margin: 18px 2px 0; }
 
-@media (max-width: 860px) { .skills-table { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .skill-row { grid-template-columns: 1fr; gap: 4px; } }
 
 /* ---------- 03 · examples (projects) ---------- */
