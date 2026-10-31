@@ -1,27 +1,27 @@
 /* ============================================================
-   Projects tabs (professional / personal)
+   Projects tabs (professional / personal) — v2
    loaded after styles.css, reuses its design tokens
    ============================================================ */
 
 .project-tabs {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin: 0 0 22px;
-  border-bottom: 1px dashed var(--border);
-  padding-bottom: 14px;
+  display: inline-flex; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 24px; padding: 6px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 
 .ptab {
   font: inherit; font-size: 13px; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 999px;
   color: var(--text-dim); background: transparent;
-  border: 1px solid var(--border);
-  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+  border: 1px solid transparent;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
-.ptab:hover { border-color: #3a444c; color: var(--text-bright); background: rgba(255, 255, 255, .02); }
+.ptab:hover { color: var(--text-bright); background: var(--bg-raised); }
 .ptab .ptab-cmd { color: var(--text-faint); }
 
-/* count badge: red background, white text */
 .ptab .ptab-count {
   font-size: 11px; font-weight: 700; line-height: 1.5;
   min-width: 20px; text-align: center;
@@ -30,20 +30,24 @@
 }
 
 .ptab.active {
-  color: var(--accent); border-color: var(--accent-soft); background: var(--accent-bg);
+  color: #fff;
+  background: var(--btn-blue);
+  box-shadow: 0 6px 24px rgba(59, 130, 246, .45);
 }
-.ptab.active .ptab-cmd { color: var(--accent); }
+.ptab.active .ptab-cmd { color: rgba(255, 255, 255, .75); }
+.ptab.active .ptab-count { background: #e5534b; color: #fff; }
 
 .projects-panel[hidden] { display: none; }
-.projects-panel { animation: panel-in .35s ease; }
+.projects-panel { animation: panel-in .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes panel-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
   to   { opacity: 1; transform: none; }
 }
 
 .panel-note { color: var(--text-faint); font-size: 13px; margin: 0 2px 18px; }
 
 @media (max-width: 480px) {
+  .project-tabs { display: flex; border-radius: 18px; }
   .ptab { flex: 1; justify-content: center; padding: 9px 10px; }
 }
 
