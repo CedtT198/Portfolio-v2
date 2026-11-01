@@ -64,7 +64,7 @@
         <!-- photo + name -->
         <div class="hero-id hero-reveal" style="--d:.05s">
           <button class="avatar-btn" id="avatar-btn" type="button" aria-label="Zoom photo" aria-haspopup="dialog">
-            <img class="avatar" src="assets/photo.png" alt="Cedric's profile picture" width="64" height="64" decoding="async">
+            <img class="avatar" id="avatar-img" src="assets/photo.png" alt="Cedric's profile picture" width="64" height="64">
           </button>
           <h1 class="hero-name">Cedric <span class="grad-text">Tiavina</span></h1>
         </div>
@@ -305,7 +305,7 @@
   <!-- ============ PHOTO LIGHTBOX ============ -->
   <dialog class="photo-modal" id="photo-modal" aria-label="Photo de Cedric">
     <button class="photo-close" id="photo-close" type="button" aria-label="Fermer">✕</button>
-    <img src="assets/cedric.jpg" alt="Photo de Cedric" decoding="async">
+    <img id="photo-big" alt="Photo de Cedric">
   </dialog>
 
   <script src="main.js"></script>
