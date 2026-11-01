@@ -310,7 +310,9 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 }
 .photo-modal[open]::backdrop { animation: fade-in .25s ease; }
 .photo-modal img {
-  display: block; max-width: min(90vw, 520px); max-height: 85vh;
+  display: block; width: auto; height: auto;
+  min-width: 200px; min-height: 200px;
+  max-width: min(90vw, 520px); max-height: 85vh;
   border-radius: 20px; object-fit: contain;
   border: 1px solid var(--border);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 4px var(--accent-soft), 0 0 50px var(--accent-glow);
