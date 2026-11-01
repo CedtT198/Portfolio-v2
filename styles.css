@@ -287,6 +287,47 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-soft), 0 0 22px var(--accent-glow);
 }
 
+/* clickable avatar */
+.avatar-btn {
+  flex: none; padding: 0; border: 0; background: none; border-radius: 50%;
+  line-height: 0; cursor: zoom-in;
+  transition: transform .25s cubic-bezier(.3,1.5,.5,1);
+}
+.avatar-btn:hover { transform: scale(1.08); }
+.avatar-btn:active { transform: scale(.97); }
+.avatar-btn:focus-visible { outline-offset: 6px; border-radius: 50%; }
+
+/* photo lightbox */
+.photo-modal {
+  border: 0; padding: 0; margin: 0; background: transparent;
+  max-width: none; max-height: none; width: 100%; height: 100%;
+  cursor: zoom-out;
+}
+.photo-modal[open] { display: grid; place-items: center; }
+.photo-modal::backdrop {
+  background: rgba(3, 7, 15, .82);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.photo-modal[open]::backdrop { animation: fade-in .25s ease; }
+.photo-modal img {
+  display: block; max-width: min(90vw, 520px); max-height: 85vh;
+  border-radius: 20px; object-fit: contain;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 4px var(--accent-soft), 0 0 50px var(--accent-glow);
+}
+.photo-modal[open] img { animation: photo-pop .35s cubic-bezier(.2,.9,.3,1.15); }
+.photo-close {
+  position: absolute; top: 18px; right: 18px; width: 40px; height: 40px;
+  display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: rgba(var(--bg-rgb), .7); color: var(--text-bright); font: inherit; font-size: 15px;
+  transition: border-color .2s ease, background .2s ease;
+}
+.photo-close:hover { border-color: var(--accent-soft); background: rgba(var(--accent-rgb), .15); }
+html:has(.photo-modal[open]) { overflow: hidden; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes photo-pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+
 .hero-name {
   font-size: clamp(2.6rem, 6.4vw, 4.4rem);
   line-height: 1.05; margin: 0 0 14px;
