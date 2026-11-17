@@ -89,3 +89,4 @@
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   transition: background-color .2s ease, transform .2s ease;
 }
+.pg-nav:hover { background: var(--btn-blue); color: #fff; }
