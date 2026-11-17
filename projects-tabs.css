@@ -92,3 +92,5 @@
 .pg-nav:hover { background: var(--btn-blue); color: #fff; }
 .pg-nav:active { transform: translateY(-50%) scale(.94); }
 .pg-prev { left: 10px; }
+.pg-next { right: 10px; }
+
