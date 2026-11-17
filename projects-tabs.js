@@ -49,3 +49,4 @@
    first thumb = first image shown (welcome.webp)
    ============================================================ */
 (function () {
+    'use strict';
