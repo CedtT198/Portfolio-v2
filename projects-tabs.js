@@ -48,4 +48,4 @@
    Project preview gallery (Banou Creation)
    first thumb = first image shown (welcome.webp)
    ============================================================ */
-   
+(function () {
