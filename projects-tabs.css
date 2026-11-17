@@ -116,3 +116,15 @@
   border: 2px solid transparent; opacity: .55;
   transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
 }
+.pg-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pg-thumb:hover { opacity: .9; transform: translateY(-2px); }
+.pg-thumb.active { opacity: 1; border-color: var(--btn-blue); }
+ 
+@media (max-width: 480px) {
+  .pg-thumb { width: 68px; }
+  .pg-nav { width: 32px; height: 32px; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .pg-main, .pg-thumb { transition: none; }
+}
