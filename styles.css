@@ -244,6 +244,17 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
   box-shadow: 0 0 14px rgba(var(--accent-rgb), .45);
   animation: nav-cta-pulse 2.2s ease-out infinite;
 }
+.nav a.nav-cta:hover {
+  color: #fff;
+  background: var(--btn-blue-hi);
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), .7);
+  transform: translateY(-1px);
+}
+@keyframes nav-cta-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .6); }
+  70%  { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
 
 .resume-btn {
   background: var(--btn-blue);
