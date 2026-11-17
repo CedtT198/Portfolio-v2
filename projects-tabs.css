@@ -94,3 +94,10 @@
 .pg-prev { left: 10px; }
 .pg-next { right: 10px; }
 
+.pg-count {
+  position: absolute; right: 10px; bottom: 10px;
+  font-size: 11px; padding: 2px 9px; border-radius: 999px;
+  color: var(--text-dim); background: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
