@@ -101,3 +101,4 @@
   border: 1px solid var(--border);
 }
 
+.pg-caption { margin: 12px 2px 10px; font-size: 12px; color: var(--text-faint); }
