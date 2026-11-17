@@ -50,3 +50,53 @@
    ============================================================ */
 (function () {
     'use strict';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gallery]'), function (g) {
+    var main = g.querySelector('.pg-main');
+    var caption = g.querySelector('.pg-caption');
+    var count = g.querySelector('.pg-count');
+    var thumbs = Array.prototype.slice.call(g.querySelectorAll('.pg-thumb'));
+    if (!main || !thumbs.length) return;
+    var i = 0;
+ 
+    function show(n) {
+      i = (n + thumbs.length) % thumbs.length;
+      var t = thumbs[i];
+ 
+      main.classList.add('is-fading');
+      setTimeout(function () {
+        main.src = t.getAttribute('data-src');
+        main.alt = 'Banou Creation — ' + t.getAttribute('data-label');
+        main.classList.remove('is-fading');
+      }, 120);
+ 
+      caption.textContent = t.getAttribute('data-label');
+      count.textContent = (i + 1) + ' / ' + thumbs.length;
+ 
+      thumbs.forEach(function (b, k) {
+        var on = k === i;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+ 
+      // scroll only the thumbs strip, never the page
+      var strip = t.parentNode;
+      strip.scrollTo({
+        left: t.offsetLeft - (strip.clientWidth - t.clientWidth) / 2,
+        behavior: 'smooth'
+      });
+    }
+ 
+    g.querySelector('.pg-prev').addEventListener('click', function () { show(i - 1); });
+    g.querySelector('.pg-next').addEventListener('click', function () { show(i + 1); });
+    thumbs.forEach(function (b, k) {
+      b.addEventListener('click', function () { show(k); });
+    });
+ 
+    // arrows work when focus is inside the gallery
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
+  });
+})();
