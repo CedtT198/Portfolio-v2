@@ -104,3 +104,8 @@
 .pg-caption { margin: 12px 2px 10px; font-size: 12px; color: var(--text-faint); }
 .pg-caption::before { content: "# "; }
 
+.pg-thumbs {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 2px 2px 6px; scrollbar-width: thin;
+}
+
