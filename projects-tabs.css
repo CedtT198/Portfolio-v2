@@ -79,3 +79,13 @@
 }
 .pg-main.is-fading { opacity: 0; }
 
+.pg-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+  color: var(--text-bright); background: var(--bg-panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background-color .2s ease, transform .2s ease;
+}
