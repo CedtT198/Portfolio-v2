@@ -59,3 +59,11 @@
   .project-tabs { display: none !important; }
   .projects-panel[hidden] { display: block !important; }
 }
+
+
+/* ============================================================
+   Project preview gallery (Banou Creation)
+   ============================================================ */
+ 
+.project-preview.pg { display: block; padding: 12px; height: auto; min-height: 0; }
+ 
