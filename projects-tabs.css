@@ -86,6 +86,7 @@
 .pg-main {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; display: block;
+  cursor: zoom-in;
   transition: opacity .25s ease;
 }
 .pg-main.is-fading { opacity: 0; }
@@ -111,6 +112,18 @@
   color: var(--text-dim); background: var(--bg-panel);
   border: 1px solid var(--border);
 }
+
+.pg-expand {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
+  color: var(--text-bright); background: var(--bg-panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background-color .2s ease;
+}
+.pg-expand:hover { background: var(--btn-blue); color: #fff; }
 
 .pg-caption { margin: 12px 2px 10px; font-size: 12px; color: var(--text-faint); }
 .pg-caption::before { content: "# "; }
@@ -144,4 +157,61 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-main, .pg-thumb { transition: none; }
+}
+
+
+/* ============================================================
+   Gallery fullscreen viewer
+   (the <dialog> is created by projects-tabs.js)
+   ============================================================ */
+
+.pg-lightbox {
+  border: 0; padding: 0; margin: 0; background: transparent; overflow: hidden;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  color: var(--text-bright); cursor: zoom-out;
+}
+.pg-lightbox[open] { display: grid; place-items: center; }
+.pg-lightbox::backdrop {
+  background: rgba(3, 7, 15, .92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.pg-lightbox[open]::backdrop { animation: fade-in .25s ease; }
+html:has(.pg-lightbox[open]) { overflow: hidden; }
+
+.pg-lb-fig {
+  margin: 0; max-width: 94vw; cursor: default;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.pg-lb-img {
+  display: block; width: auto; height: auto;
+  max-width: 94vw; max-height: 84vh; object-fit: contain;
+  border-radius: 10px; border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  transition: opacity .2s ease;
+}
+.pg-lightbox[open] .pg-lb-img { animation: photo-pop .3s cubic-bezier(.2, .9, .3, 1.1); }
+.pg-lb-img.is-fading { opacity: 0; }
+.pg-lb-cap { font-size: 12.5px; color: var(--text-dim); text-align: center; }
+
+.pg-lb-close, .pg-lb-nav {
+  position: fixed; z-index: 3; display: grid; place-items: center; cursor: pointer;
+  font: inherit; color: var(--text-bright);
+  background: rgba(var(--bg-rgb), .7); border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: border-color .2s ease, background .2s ease;
+}
+.pg-lb-close:hover, .pg-lb-nav:hover {
+  border-color: var(--accent-soft); background: rgba(var(--accent-rgb), .18);
+}
+.pg-lb-close { top: 18px; right: 18px; width: 40px; height: 40px; font-size: 15px; }
+.pg-lb-nav { top: 50%; width: 46px; height: 46px; font-size: 26px; line-height: 1; transform: translateY(-50%); }
+.pg-lb-prev { left: 18px; }
+.pg-lb-next { right: 18px; }
+
+@media (max-width: 600px) {
+  .pg-lb-nav { width: 38px; height: 38px; font-size: 22px; top: auto; bottom: 18px; transform: none; }
+  .pg-lb-img { max-height: 76vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-lb-img { transition: none; }
 }
