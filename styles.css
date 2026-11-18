@@ -251,6 +251,7 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
   50%      { text-shadow: 0 0 18px rgba(255, 77, 77, .8); }
 }
 :root[data-theme="light"] .nav a.nav-hl,
+:root[data-theme="light"] .nav a.nav-hl:hover,
 
 
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
