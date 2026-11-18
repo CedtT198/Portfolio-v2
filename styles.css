@@ -239,7 +239,7 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 .nav a.nav-hl,
 .nav a.nav-hl:hover,
 .nav a.nav-hl.active {
-  color: #ff4d4d;
+  color: #f86060;
   font-weight: 700;
   background: none;
   box-shadow: none;
@@ -253,7 +253,7 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 :root[data-theme="light"] .nav a.nav-hl,
 :root[data-theme="light"] .nav a.nav-hl:hover,
 :root[data-theme="light"] .nav a.nav-hl.active {
-  color: #dc2626;
+  color: #d85858;
   text-shadow: 0 0 10px rgba(220, 38, 38, .3);
 }
 
