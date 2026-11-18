@@ -246,6 +246,11 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
   text-shadow: 0 0 14px rgba(255, 77, 77, .6);
   animation: nav-hl-glow 2.4s ease-in-out infinite;
 }
+@keyframes nav-hl-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 77, 77, .35); }
+  50%      { text-shadow: 0 0 18px rgba(255, 77, 77, .8); }
+}
+
 
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
 .resume-btn:hover { background: var(--bg-raised); color: var(--text-bright); box-shadow: none; }
