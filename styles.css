@@ -257,6 +257,15 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
   text-shadow: 0 0 10px rgba(220, 38, 38, .3);
 }
 
+/* bouton "Download CV" (vert) */
+.cv-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #10b981; color: #04210f;
+  font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  padding: 7px 15px; border-radius: 999px;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
 .resume-btn:hover { background: var(--bg-raised); color: var(--text-bright); box-shadow: none; }
 
