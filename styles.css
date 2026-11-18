@@ -237,6 +237,7 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 
 /* "projects" mis en évidence : texte lumineux + soulignement, sans fond */
 .nav a.nav-hl,
+.nav a.nav-hl:hover,
 
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
 .resume-btn:hover { background: var(--bg-raised); color: var(--text-bright); box-shadow: none; }
