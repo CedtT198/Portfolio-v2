@@ -273,6 +273,9 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 :root[data-theme="light"] .cv-btn { background: #059669; color: #fff; }
 :root[data-theme="light"] .cv-btn:hover { background: #10b981; }
 
+@media (max-width: 620px) {
+  .cv-btn { display: none; } /* la navbar est déjà chargée sur mobile */
+}
 
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
 .resume-btn:hover { background: var(--bg-raised); color: var(--text-bright); box-shadow: none; }
