@@ -238,6 +238,14 @@ code { font-family: inherit; color: var(--accent); font-size: .95em; }
 /* "projects" mis en évidence : texte lumineux + soulignement, sans fond */
 .nav a.nav-hl,
 .nav a.nav-hl:hover,
+.nav a.nav-hl.active {
+  color: #ff4d4d;
+  font-weight: 700;
+  background: none;
+  box-shadow: none;
+  text-shadow: 0 0 14px rgba(255, 77, 77, .6);
+  animation: nav-hl-glow 2.4s ease-in-out infinite;
+}
 
 .resume-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
 .resume-btn:hover { background: var(--bg-raised); color: var(--text-bright); box-shadow: none; }
