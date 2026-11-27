@@ -112,3 +112,34 @@ describe('avatar-lightbox.js', () => {
   }));
 });
 
+describe('contenu (à corriger avant déploiement)', () => {
+  test('chaque ancre interne a une cible', () => withPage(async (p) => {
+    const broken = await p.$$eval('a[href^="#"]', (a) => a.map((x) => x.getAttribute('href'))
+      .filter((h) => h.length > 1 && !document.querySelector(h)));
+    assert.deepEqual(broken, []);
+  }));
+  test('aucun lien vide href="#"', () => withPage(async (p) => {
+    assert.equal(await p.locator('a[href="#"]').count(), 0);
+  }));
+  test('un dépôt source distinct par projet', () => withPage(async (p) => {
+    const urls = await p.$$eval('a.src-link:not(.live-link)', (a) => a.map((x) => x.href));
+    assert.equal(new Set(urls).size, urls.length, urls.join('\n'));
+  }));
+  test('légende initiale = libellé de la première miniature', () => withPage(async (p) => {
+    const bad = await p.$$eval('[data-gallery]', (g) => g.map((x) => [x.querySelector('.pg-caption').textContent, x.querySelector('.pg-thumb').dataset.label])
+      .filter(([a, b]) => a !== b));
+    assert.deepEqual(bad, []);
+  }));
+  test('le alt de l’image nomme le bon projet', () => withPage(async (p) => {
+    const g = p.locator('#panel-pro [data-gallery]').nth(1);
+    await g.locator('.pg-next').click();
+    await p.waitForTimeout(300);
+    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou/);
+  }));
+  test('tous les fichiers locaux référencés existent', () => {
+    const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    const refs = [...html.matchAll(/(?:src|href|data-src)="(?!https?:|mailto:|#)([^"]+)"/g)].map((m) => m[1]);
+    const missing = [...new Set(refs)].filter((r) => !fs.existsSync(path.join(DIR, r)));
+    assert.deepEqual(missing, []);
+  });
+});
