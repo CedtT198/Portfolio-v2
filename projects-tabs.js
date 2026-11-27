@@ -74,7 +74,7 @@
     function apply() {
       if (token !== viewer.token) return; // a newer image was requested meanwhile
       lbImg.src = src;
-      lbImg.alt = 'Banou Creation — ' + label;
+      lbImg.alt = viewer.name + ' — ' + label;
       lbImg.classList.remove('is-fading');
     }
 

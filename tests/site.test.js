@@ -134,7 +134,7 @@ describe('contenu (à corriger avant déploiement)', () => {
     const g = p.locator('#panel-pro [data-gallery]').nth(1);
     await g.locator('.pg-next').click();
     await p.waitForTimeout(300);
-    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou Creation|ERP-HR Cocorico|IAM\/SSO Platform|ERP for School/);
+    assert.match(await g.locator('.pg-main').getAttribute('alt'), /^ERP HR Cocorico — /);
   }));
   test('tous les fichiers locaux référencés existent', () => {
     const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
