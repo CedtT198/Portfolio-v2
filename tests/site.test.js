@@ -69,3 +69,35 @@ describe('main.js', () => {
   }));
 });
 
+describe('projects-tabs.js', () => {
+  test('clic sur "personal"', () => withPage(async (p) => {
+    await p.click('#tab-perso');
+    assert.equal(await p.isHidden('#panel-pro'), true);
+    assert.equal(await p.isHidden('#panel-perso'), false);
+    assert.equal(await attr(p, '#tab-perso', 'aria-selected'), 'true');
+  }));
+  test('navigation clavier entre onglets', () => withPage(async (p) => {
+    await p.focus('#tab-pro');
+    for (const [key, id] of [['ArrowRight', 'tab-perso'], ['ArrowRight', 'tab-pro'], ['End', 'tab-perso'], ['Home', 'tab-pro']]) {
+      await p.keyboard.press(key);
+      assert.equal(await p.evaluate(() => document.activeElement.id), id, key);
+    }
+  }));
+  test('galerie : suivant, précédent, boucle', () => withPage(async (p) => {
+    const g = p.locator('#panel-pro [data-gallery]').first();
+    const count = g.locator('.pg-count');
+    await g.locator('.pg-next').click();
+    assert.equal(await count.textContent(), '2 / 9');
+    await g.locator('.pg-prev').click();
+    await g.locator('.pg-prev').click();
+    assert.equal(await count.textContent(), '9 / 9');
+  }));
+  test('plein écran : ouverture, flèche, Échap', () => withPage(async (p) => {
+    await p.locator('#panel-pro .pg-expand').first().click();
+    await p.keyboard.press('ArrowRight');
+    assert.match(await text(p, '.pg-lb-cap'), /2 \/ 9$/);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('.pg-lightbox').evaluate((d) => d.open), false);
+  }));
+});
+
