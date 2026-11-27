@@ -168,7 +168,7 @@
       main.classList.add('is-fading');
       setTimeout(function () {
         main.src = t.getAttribute('data-src');
-        main.alt = 'Banou Creation — ' + t.getAttribute('data-label');
+        main.alt = name + ' — ' + t.getAttribute('data-label');
         main.classList.remove('is-fading');
       }, 120);
 
