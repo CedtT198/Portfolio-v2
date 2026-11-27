@@ -209,7 +209,7 @@
     expand.textContent = '⤢';
     stage.appendChild(expand);
 
-    function open() { openViewer(thumbs, i); }
+    function open() { openViewer(thumbs, i, name); }
     main.addEventListener('click', open);
     expand.addEventListener('click', open);
   });
