@@ -142,8 +142,9 @@
     });
   }
 
-  function openViewer(thumbs, index) {
+  function openViewer(thumbs, index, name) {
     buildViewer();
+    viewer.name = name;
     viewer.thumbs = thumbs;
     lastFocus = document.activeElement;
     render(index, true);
