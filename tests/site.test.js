@@ -54,3 +54,18 @@ describe('theme.js', () => {
   }));
 });
 
+describe('main.js', () => {
+  test('année, horloge et texte tapé', () => withPage(async (p) => {
+    assert.equal(await text(p, '#year'), String(new Date().getFullYear()));
+    assert.match(await text(p, '#sb-clock'), /^\d\d:\d\d:\d\d$/);
+    assert.equal(await text(p, '.js-type'), 'whoami');
+  }));
+  test('compteurs à leur valeur finale', () => withPage(async (p) => {
+    assert.deepEqual(await p.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['4', '9']);
+  }));
+  test('le bandeau techno est dupliqué', () => withPage(async (p) => {
+    const items = await p.$$eval('#marquee-track > *', (e) => e.map((x) => x.textContent));
+    assert.deepEqual(items.slice(0, items.length / 2), items.slice(items.length / 2));
+  }));
+});
+
