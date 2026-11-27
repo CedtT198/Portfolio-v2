@@ -101,3 +101,14 @@ describe('projects-tabs.js', () => {
   }));
 });
 
+describe('avatar-lightbox.js', () => {
+  test('ouvre, ferme et rend le focus', () => withPage(async (p) => {
+    await p.click('#avatar-btn');
+    assert.equal(await p.locator('#photo-modal').evaluate((d) => d.open), true);
+    assert.match(await attr(p, '#photo-big', 'src'), /assets\/photo\.png$/);
+    await p.click('#photo-close');
+    assert.equal(await p.locator('#photo-modal').evaluate((d) => d.open), false);
+    await p.waitForFunction(() => document.activeElement.id === 'avatar-btn', null, { timeout: 3000 });
+  }));
+});
+
