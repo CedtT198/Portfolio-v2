@@ -158,6 +158,7 @@
     var stage = g.querySelector('.pg-stage');
     var thumbs = Array.prototype.slice.call(g.querySelectorAll('.pg-thumb'));
     if (!main || !thumbs.length) return;
+    var name = main.alt.split(' — ')[0]; // nom du projet, lu dans le alt initial
     var i = 0;
 
     function show(n) {
