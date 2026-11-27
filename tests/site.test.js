@@ -134,7 +134,7 @@ describe('contenu (à corriger avant déploiement)', () => {
     const g = p.locator('#panel-pro [data-gallery]').nth(1);
     await g.locator('.pg-next').click();
     await p.waitForTimeout(300);
-    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou|ERP-HR/);
+    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou|ERP-HR|ERP for School|/);
   }));
   test('tous les fichiers locaux référencés existent', () => {
     const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
