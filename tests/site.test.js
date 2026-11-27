@@ -13,3 +13,25 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser.close(); });
 
+// ouvre la page, exécute fn, puis vérifie qu'aucune erreur JS n'est survenue
+async function withPage(fn, opts = {}) {
+  const ctx = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce', ...opts });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.host !== 'portfolio.test') return route.abort();
+    const file = path.join(DIR, url.pathname === '/' ? 'index.html' : url.pathname);
+    if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+    route.fulfill({ body: fs.readFileSync(file), contentType: TYPES[path.extname(file)] });
+  });
+  try {
+    await page.goto(BASE);
+    await fn(page);
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+}
+const attr = (p, s, a) => p.getAttribute(s, a);
+const text = (p, s) => p.textContent(s);
+
