@@ -35,3 +35,22 @@ async function withPage(fn, opts = {}) {
 const attr = (p, s, a) => p.getAttribute(s, a);
 const text = (p, s) => p.textContent(s);
 
+describe('theme.js', () => {
+  test('suit le thème système (sombre)', () => withPage(async (p) => {
+    assert.equal(await attr(p, 'html', 'data-theme'), 'dark');
+  }));
+  test('suit le thème système (clair)', () => withPage(async (p) => {
+    assert.equal(await attr(p, 'html', 'data-theme'), 'light');
+  }, { colorScheme: 'light' }));
+  test('le bouton bascule et le choix persiste', () => withPage(async (p) => {
+    await p.click('#theme-toggle');
+    assert.equal(await attr(p, 'html', 'data-theme'), 'light');
+    await p.reload();
+    assert.equal(await attr(p, 'html', 'data-theme'), 'light');
+  }));
+  test('suit un changement système sans choix manuel', () => withPage(async (p) => {
+    await p.emulateMedia({ colorScheme: 'light' });
+    await p.waitForFunction(() => document.documentElement.dataset.theme === 'light', null, { timeout: 3000 });
+  }));
+});
+
