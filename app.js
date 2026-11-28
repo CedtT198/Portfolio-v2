@@ -65,3 +65,18 @@
     main.addEventListener('click', open);
     return g;
   });
+  
+  function paint() {
+    $('img', viewer).src = active.src;
+    $('img', viewer).alt = active.alt;
+    $('figcaption', viewer).textContent = active.text;
+  }
+  $('.pg-prev', viewer).addEventListener('click', function () { active.show(active.index - 1); });
+  $('.pg-next', viewer).addEventListener('click', function () { active.show(active.index + 1); });
+  $('.close', viewer).addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') active.show(active.index + 1);
+    if (e.key === 'ArrowLeft') active.show(active.index - 1);
+  });
+  viewer.addEventListener('close', function () { active = null; });
