@@ -158,7 +158,7 @@ describe('cv-menu.js', () => {
   test('propose un CV français et un CV anglais', () => withPage(async (p) => {
     const links = await p.$$eval('#cv-list a', (a) => a.map((x) => [x.getAttribute('href'), x.getAttribute('download')]));
     assert.deepEqual(links, [
-      ['assets/cv-fr.pdf', 'Cedric-Tiavina-CV-FR.pdf'],
+      ['assets/cv-fr.pdf', 'cv-fr.pdf'],
       ['assets/cv-en.pdf', 'Cedric-Tiavina-CV-EN.pdf'],
     ]);
   }));
