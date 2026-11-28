@@ -48,7 +48,13 @@
         <a href="#projects" class="nav-hl">./projects</a>
         <a href="#contact">./contact</a>
       </nav>
-      <a class="cv-btn" href="assets/cv.pdf" download="Cedric-Tiavina-CV.pdf">↓ Download CV</a>
+      <div class="cv-menu" id="cv-menu">
+        <button class="cv-btn" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv-list">↓ Download CV ▾</button>
+        <ul class="cv-list" id="cv-list" hidden>
+          <li><a href="assets/cv-fr.pdf" download="Cedric-Tiavina-CV-FR.pdf" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="assets/cv-en.pdf" download="Cedric-Tiavina-CV-EN.pdf" hreflang="en">English</a></li>
+        </ul>
+      </div>
     </div>
     <div class="progress" id="progress" aria-hidden="true"></div>
   </header>
@@ -413,6 +419,7 @@
   </dialog>
 
   <script src="main.js"></script>
+  <script src="cv-menu.js"></script>
   <script src="projects-tabs.js"></script>
   <script src="avatar-lightbox.js"></script>
 </body>
