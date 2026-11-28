@@ -30,3 +30,38 @@
       select(current || tiles.filter(function (t) { return !t.hidden; })[0]);
     });
   });
+  
+  /* ---------- galleries + shared full screen viewer ---------- */
+  var viewer = $('#viewer');
+  var active = null; // gallery shown in the viewer
+
+  var galleries = $$('[data-gallery]').map(function (root) {
+    var thumbs = $$('.pg-thumb', root);
+    var main = $('.pg-main', root);
+    var g = { index: 0 };
+    g.show = function (n) {
+      g.index = (n + thumbs.length) % thumbs.length;
+      var t = thumbs[g.index];
+      g.src = t.dataset.src;
+      g.alt = root.dataset.name + ' — ' + t.dataset.label;
+      g.text = t.dataset.label + ' · ' + (g.index + 1) + ' / ' + thumbs.length;
+      main.src = g.src;
+      main.alt = g.alt;
+      $('.pg-caption', root).textContent = t.dataset.label;
+      $('.pg-count', root).textContent = (g.index + 1) + ' / ' + thumbs.length;
+      thumbs.forEach(function (b, i) {
+        b.classList.toggle('active', i === g.index);
+        b.setAttribute('aria-pressed', String(i === g.index));
+      });
+      var strip = t.parentNode;
+      strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.clientWidth) / 2;
+      if (active === g) paint();
+    };
+    $('.pg-prev', root).addEventListener('click', function () { g.show(g.index - 1); });
+    $('.pg-next', root).addEventListener('click', function () { g.show(g.index + 1); });
+    thumbs.forEach(function (b, i) { b.addEventListener('click', function () { g.show(i); }); });
+    var open = function () { active = g; g.show(g.index); viewer.showModal(); };
+    $('.pg-expand', root).addEventListener('click', open);
+    main.addEventListener('click', open);
+    return g;
+  });
