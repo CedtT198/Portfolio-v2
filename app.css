@@ -9,7 +9,7 @@
   color-scheme: light;
   --sky: linear-gradient(180deg, #dbe7ff 0%, #eef2ff 55%, #f6e9ff 100%);
   --bg: #eef2ff; --text: #111736; --dim: #444d75; --panel: rgba(255,255,255,.7); --line: rgba(17,23,54,.14);
-  --solid: #111736; --on-solid: #fff; --accent: #2650c7; --star: #6d7fd0;
+  --solid: #111736; --on-solid: #fff; --accent: #2650c7; --star: #000000;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -134,3 +134,71 @@ html:has(.modal[open]) { overflow: hidden; }
   .tile { flex: 0 0 170px; height: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ============================================================
+   Effets et animations
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* nébuleuses qui dérivent */
+  body::after {
+    content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+    background: radial-gradient(35% 30% at 78% 25%, rgba(124,92,255,.28), transparent 70%),
+                radial-gradient(30% 28% at 18% 72%, rgba(34,190,255,.22), transparent 70%);
+    animation: nebula 18s ease-in-out infinite alternate;
+  }
+  @keyframes nebula { to { transform: translate(6%, -5%) scale(1.12); } }
+
+  /* entrée en scène de l'accueil */
+  .hero > * { animation: rise .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero > :nth-child(2) { animation-delay: .1s; }
+  .hero > :nth-child(3) { animation-delay: .2s; }
+  .hero > :nth-child(4) { animation-delay: .32s; }
+  .hero > :nth-child(5) { animation-delay: .44s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+  /* nom en dégradé animé */
+  .hero h1 {
+    width: fit-content; max-width: 100%;
+    background: linear-gradient(100deg, var(--text) 35%, #8ab4ff 45%, #d08cff 55%, var(--text) 65%);
+    background-size: 280% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rise .8s .2s backwards, shine 6s linear infinite;
+  }
+  @keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  /* photo flottante avec halo, point « open to work » qui pulse */
+  .hero .avatar-btn { animation: rise .8s backwards, float 5s 1s ease-in-out infinite, halo 3s ease-in-out infinite; }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  @keyframes halo { 0%, 100% { box-shadow: 0 0 0 3px rgba(138,180,255,.5), 0 0 16px rgba(138,180,255,.3); } 50% { box-shadow: 0 0 0 4px rgba(208,140,255,.8), 0 0 34px rgba(208,140,255,.6); } }
+  .status span { animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(52,211,153,.7); } to { box-shadow: 0 0 0 12px rgba(52,211,153,0); } }
+
+  /* reflet sur les boutons */
+  .btn { position: relative; overflow: hidden; }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(138,180,255,.45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s; }
+  .btn:hover::after { transform: translateX(120%); }
+
+  /* soulignement de la navigation */
+  .nav a { background: linear-gradient(90deg, #8ab4ff, #d08cff) 0 100% / 0 2px no-repeat; transition: background-size .3s, color .3s; }
+  .nav a:hover { background-size: 100% 2px; }
+
+  /* apparition au défilement */
+  .reveal { opacity: 0; translate: 0 32px; transition: opacity .7s, translate .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; translate: 0 0; }
+
+  /* fiche projet et image qui changent en douceur */
+  .js .game.selected { animation: rise .55s cubic-bezier(.2,.8,.2,1); }
+  .pg-main { animation: fade .5s; }
+  @keyframes fade { from { opacity: 0; } }
+  .tags .tag, .chips li { transition: transform .2s, border-color .2s; }
+  .tags .tag:hover, .chips li:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card { transition: opacity .7s, translate .7s, border-color .3s, box-shadow .3s; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 16px 44px rgba(124,92,255,.22); }
+  .modal[open] img { animation: pop .35s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } }
+}
+
+/* lumière qui suit le pointeur sur les tuiles */
+.tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.35), transparent 55%); }
+.tile:hover::after { opacity: 1; }
+
+.progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #8ab4ff, #d08cff); }
