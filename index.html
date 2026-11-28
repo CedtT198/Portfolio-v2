@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="cv-menu-styles.css" />
   <link rel="stylesheet" href="projects-tabs.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="game.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,12 +44,12 @@
   <!-- ============ TOP BAR ============ -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="logo" href="#top" aria-label="back to top">cedric<span>:~$</span></a>
+      <a class="logo" href="#top" aria-label="back to top">cedric<span> ▶</span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#about">./about</a>
+        <a href="#about">player</a>
         <!-- <a href="#skills">./skills</a> -->
-        <a href="#projects" class="nav-hl">./projects</a>
-        <a href="#contact">./contact</a>
+        <a href="#projects" class="nav-hl">quests</a>
+        <a href="#contact">contact</a>
       </nav>
       <div class="cv-menu" id="cv-menu">
         <button class="cv-btn" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv-list">↓ Download CV ▾</button>
@@ -66,7 +68,7 @@
     <section class="hero container" id="top">
       <div class="hero-copy">
         <p class="hero-prompt">
-          <span class="hp-user">cedric</span><span class="hp-dim">:~$ </span><span class="js-type" data-text="whoami"></span><span class="cursor" aria-hidden="true"></span>
+          <span class="hp-user">PLAYER 1</span><span class="hp-dim"> &gt; </span><span class="js-type" data-text="whoami"></span><span class="cursor" aria-hidden="true"></span>
         </p>
 
         <!-- photo + name -->
@@ -89,7 +91,7 @@
           <span class="chip">Github</span>
         </div> -->
         <div class="hero-cta hero-reveal" style="--d:.45s">
-          <a class="btn btn-accent magnetic" href="#projects">view projects →</a>
+          <a class="btn btn-accent magnetic" href="#projects">▶ start: view quests</a>
           <!-- <a class="btn magnetic" href="#skills">see more skills</a> -->
           <!-- <a class="btn magnetic" href="#contact">get in touch</a> -->
         </div>
@@ -100,16 +102,15 @@
         <div class="code-card glass">
           <div class="term-bar">
             <span class="term-dots"><span></span><span></span><span></span></span>
-            <span class="term-title">cedric.ts</span>
+            <span class="term-title">character sheet</span>
           </div>
-<pre class="code"><span class="c">// who am i</span>
-<span class="k">const</span> cedric = {
-  <span class="p">role</span>: <span class="s">"Backend Developer"</span>,
-  <span class="p">stack</span>: [<span class="s">"NestJS"</span>, <span class="s">"Spring Boot"</span>],
-  <span class="p">data</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>],
-  <span class="p">ships</span>: <span class="s">"DB → deployment"</span>,
-  <span class="p">openToWork</span>: <span class="b">true</span>,
-};</pre>
+<dl class="sheet">
+            <dt>Class</dt><dd>Backend Developer</dd>
+            <dt>Weapons</dt><dd>NestJS · Spring Boot</dd>
+            <dt>Inventory</dt><dd>PostgreSQL · MySQL</dd>
+            <dt>Skill</dt><dd>DB → deployment</dd>
+            <dt>Status</dt><dd class="ok">Ready to join a party</dd>
+          </dl>
         </div>
         <span class="float-badge fb1">TypeScript</span>
         <span class="float-badge fb2">Docker</span>
@@ -142,8 +143,8 @@
     <!-- ============ 01 · ABOUT ============ -->
     <section class="section container" id="about">
       <div class="section-head reveal">
-        <span class="section-kicker">// 01</span>
-        <h2 class="section-title">ABOUT</h2>
+        <span class="section-kicker">LV.1</span>
+        <h2 class="section-title">PLAYER</h2>
         <span class="section-line" aria-hidden="true"></span>
       </div>
 
@@ -164,7 +165,7 @@
         </div>
 
         <div class="glass spot b-flow reveal from-right" style="--d:.15s">
-          <p class="b-title"># my scope, end to end</p>
+          <p class="b-title"># skill tree: end to end</p>
           <div class="flow">
             <div class="flow-node"><span class="flow-ico" style="--i:0">⛁</span><b>Database</b><span>PostgreSQL · MySQL</span></div>
             <span class="flow-link" style="--i:0"></span>
@@ -225,18 +226,18 @@
     <!-- ============ 03 · PROJECTS ============ -->
     <section class="section container" id="projects">
       <div class="section-head reveal">
-        <span class="section-kicker">// 03</span>
-        <h2 class="section-title">PROJECTS</h2>
+        <span class="section-kicker">LV.2</span>
+        <h2 class="section-title">QUESTS</h2>
         <span class="section-line" aria-hidden="true"></span>
       </div>
 
       <!-- tabs -->
       <div class="project-tabs reveal" role="tablist" aria-label="Project categories">
         <button class="ptab active" role="tab" id="tab-pro" aria-selected="true" aria-controls="panel-pro" type="button">
-          <span class="ptab-cmd">./</span>for company <span class="ptab-count">2</span>
+          <span class="ptab-cmd">★</span>main quests (company) <span class="ptab-count">2</span>
         </button>
         <button class="ptab" role="tab" id="tab-perso" aria-selected="false" aria-controls="panel-perso" tabindex="-1" type="button">
-          <span class="ptab-cmd">./</span>personal <span class="ptab-count">3</span>
+          <span class="ptab-cmd">☆</span>side quests (personal) <span class="ptab-count">3</span>
         </button>
       </div>
 
@@ -335,7 +336,7 @@
                     <button class="pg-nav pg-prev" type="button" aria-label="Image précédente">‹</button>
                         <img class="pg-main" src="assets/erp-school/login.webp" alt="ERP for School" loading="lazy" decoding="async">
                     <button class="pg-nav pg-next" type="button" aria-label="Image suivante">›</button>
-                    <span class="pg-count" aria-live="polite">1 / 12</span>
+                    <span class="pg-count" aria-live="polite">1 / 13</span>
                 </div>
                 <p class="pg-caption">dashboard</p>
                 <div class="pg-thumbs" role="tablist" aria-label="Aperçus du projet">
@@ -365,8 +366,8 @@
     <!-- ============ 04 · CONTACT ============ -->
     <section class="section container" id="contact">
       <div class="section-head reveal">
-        <span class="section-kicker">// 04</span>
-        <h2 class="section-title">CONTACT</h2>
+        <span class="section-kicker">LV.3</span>
+        <h2 class="section-title">CO-OP</h2>
         <span class="section-line" aria-hidden="true"></span>
       </div>
 
@@ -377,7 +378,7 @@
             <p class="contact-lede">For opportunities, collaboration, or project questions, get in touch.</p>
             <div class="contact-cta">
               <p class="cta-cmd" aria-hidden="true">$ mail -s "hello" cedrictiavina426@gmail.com</p>
-              <a class="btn btn-accent btn-big magnetic" href="mailto:cedrictiavina426@gmail.com?subject=Hello">say hello →</a>
+              <a class="btn btn-accent btn-big magnetic" href="mailto:cedrictiavina426@gmail.com?subject=Hello">▶ join my party: say hello</a>
             </div>
           </div>
           <div class="contact-links">
@@ -394,7 +395,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer container">
     <p class="footer-line">© <span id="year">2026</span> Cedric · no frameworks, no trackers, just files</p>
-    <p class="footer-exit" aria-hidden="true">$ exit 0</p>
+    <p class="footer-exit" aria-hidden="true">GAME SAVED ✔</p>
   </footer>
 
   <!-- ============ STATUS BAR ============ -->
@@ -402,7 +403,7 @@
     <div class="sb-side">
       <span class="sb-open"><span class="pulse-dot" aria-hidden="true"></span>open-to-work</span>
       <span class="sb-sep" aria-hidden="true">│</span>
-      <span class="sb-path">~/portfolio</span>
+      <span class="sb-path">♥♥♥ HP</span>
       <span class="sb-sep hide-sm" aria-hidden="true">│</span>
       <span class="sb-section hide-sm">§ <span id="sb-section">~</span></span>
     </div>
