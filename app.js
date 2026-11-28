@@ -13,7 +13,7 @@
     if (img.complete && !img.naturalWidth && img.loading !== 'lazy') hide();
     img.addEventListener('error', hide);
   });
-  
+
   /* ---------- library: select a project, filter by kind ---------- */
   var tiles = $$('.tile');
   function select(tile) {
@@ -30,7 +30,7 @@
       select(current || tiles.filter(function (t) { return !t.hidden; })[0]);
     });
   });
-  
+
   /* ---------- galleries + shared full screen viewer ---------- */
   var viewer = $('#viewer');
   var active = null; // gallery shown in the viewer
@@ -65,7 +65,7 @@
     main.addEventListener('click', open);
     return g;
   });
-  
+
   function paint() {
     $('img', viewer).src = active.src;
     $('img', viewer).alt = active.alt;
@@ -80,7 +80,7 @@
     if (e.key === 'ArrowLeft') active.show(active.index - 1);
   });
   viewer.addEventListener('close', function () { active = null; });
-  
+
   /* ---------- starry sky ---------- */
   var canvas = $('#stars');
   var ctx = canvas.getContext('2d');
