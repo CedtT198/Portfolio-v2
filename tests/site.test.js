@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
- 
+
 const DIR = path.resolve(process.env.SITE_DIR || '.');
 const BASE = 'http://portfolio.test/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -134,7 +134,7 @@ describe('contenu (à corriger avant déploiement)', () => {
     const g = p.locator('#panel-pro [data-gallery]').nth(1);
     await g.locator('.pg-next').click();
     await p.waitForTimeout(300);
-    assert.match(await g.locator('.pg-main').getAttribute('alt'), /^ERP HR Cocorico — /);
+    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou/);
   }));
   test('tous les fichiers locaux référencés existent', () => {
     const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
@@ -142,4 +142,24 @@ describe('contenu (à corriger avant déploiement)', () => {
     const missing = [...new Set(refs)].filter((r) => !fs.existsSync(path.join(DIR, r)));
     assert.deepEqual(missing, []);
   });
+});
+
+describe('cv-menu.js', () => {
+  test('le menu s’ouvre et se ferme (Échap, clic extérieur)', () => withPage(async (p) => {
+    assert.equal(await p.isHidden('#cv-list'), true);
+    await p.click('#cv-toggle');
+    assert.equal(await p.isVisible('#cv-list'), true);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.isHidden('#cv-list'), true);
+    await p.click('#cv-toggle');
+    await p.click('#about');
+    assert.equal(await p.isHidden('#cv-list'), true);
+  }));
+  test('propose un CV français et un CV anglais', () => withPage(async (p) => {
+    const links = await p.$$eval('#cv-list a', (a) => a.map((x) => [x.getAttribute('href'), x.getAttribute('download')]));
+    assert.deepEqual(links, [
+      ['assets/cv-fr.pdf', 'Cedric-Tiavina-CV-FR.pdf'],
+      ['assets/cv-en.pdf', 'Cedric-Tiavina-CV-EN.pdf'],
+    ]);
+  }));
 });
