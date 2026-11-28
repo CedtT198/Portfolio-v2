@@ -67,6 +67,18 @@ describe('bibliothèque', () => {
   }));
 });
 
+describe('bandeau technologies', () => {
+  test('placé avant la bibliothèque, dupliqué, logos présents, défile vers la gauche', () => withPage(async (p) => {
+    assert.equal(await p.evaluate(() => document.querySelector('.marquee').nextElementSibling.id), 'library');
+    assert.equal(await p.locator('.marquee-item').count(), 30);
+    assert.equal(await p.locator('.marquee-item .mi-logo').count(), 30);
+    const x = () => p.$eval('#marquee-track', (e) => e.getBoundingClientRect().x);
+    const start = await x();
+    await p.waitForTimeout(500);
+    assert.ok((await x()) < start);
+  }, { reducedMotion: 'no-preference' }));
+});
+
 describe('galeries', () => {
   test('suivant, précédent, boucle', () => withPage(async (p) => {
     const g = p.locator('#game-banou');
