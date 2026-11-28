@@ -1,0 +1,15 @@
+/* ---------- CV language menu ---------- */
+.cv-menu { position: relative; }
+.cv-menu .cv-btn { border: 0; cursor: pointer; font-family: inherit; line-height: 1.7; }
+.cv-list {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 100%;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
+}
+.cv-list[hidden] { display: none; }
+.cv-list a {
+  display: block; padding: 7px 12px; border-radius: 8px;
+  color: var(--text); font-size: 13px; text-decoration: none; white-space: nowrap;
+}
+.cv-list a:hover, .cv-list a:focus-visible { background: var(--bg-raised); color: var(--text-bright); }
