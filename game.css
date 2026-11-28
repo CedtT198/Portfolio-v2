@@ -1,0 +1,113 @@
+/* ============================================================
+   Thème jeu vidéo (arcade / RPG rétro)
+   Chargé en dernier. Pour revenir à l'ancien style, retirer son <link>.
+   ============================================================ */
+:root, :root[data-theme="dark"] {
+  --bg-rgb: 18, 10, 40; --bg: #120a28; --bg-panel: #1d1240; --bg-raised: #2a1b57;
+  --accent-rgb: 34, 230, 255; --violet-rgb: 168, 85, 247; --pink-rgb: 255, 61, 165;
+  --accent: #22e6ff; --accent-2: #ff3da5; --accent-3: #ffd23f; --accent-hi: #8df3ff;
+  --text: #e9e3ff; --text-bright: #fff; --text-dim: #bcb0e6; --text-faint: #9587c4;
+  --border: #6d4fd1; --border-dim: #3b2a7a; --line-dash: #6d4fd1; --tag-text: #8df3ff; --tag-border: #3d8fb8;
+  --gold: #ffd23f; --shadow: #07030f; --radius: 0px;
+  --grad: linear-gradient(90deg, #ffd23f, #ff3da5);
+  --font-pixel: 'Press Start 2P', var(--font-mono);
+}
+:root[data-theme="light"] {
+  --bg-rgb: 255, 246, 224; --bg: #fff6e0; --bg-panel: #fffdf6; --bg-raised: #f6e8c4;
+  --accent-rgb: 0, 100, 130; --accent: #006482; --accent-2: #b3125f; --accent-3: #8a5a00; --accent-hi: #004b63;
+  --text: #2c1d52; --text-bright: #160a38; --text-dim: #493a70; --text-faint: #6a5c8c;
+  --border: #2c1d52; --border-dim: #cdbb8d; --line-dash: #8a7ab0; --tag-text: #004b63; --tag-border: #006482;
+  --gold: #8a5a00; --shadow: #b9a56f;
+  --grad: linear-gradient(90deg, #8a5a00, #b3125f);
+}
+
+/* ---------- décor : ciel étoilé et sol en grille ---------- */
+html .aurora, html .cursor-glow, html .orbit, html .spot::before, html .spot::after { display: none; }
+html body::before {
+  background-image: radial-gradient(var(--text-faint) 1px, transparent 1.5px), radial-gradient(var(--accent) 1px, transparent 1.5px);
+  background-size: 90px 90px, 140px 140px; background-position: 0 0, 45px 70px;
+  -webkit-mask-image: none; mask-image: none; opacity: .45;
+}
+html body::after {
+  content: ""; position: fixed; left: -50%; right: -50%; bottom: 0; height: 36vh; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--accent-2) 2px, transparent 2px), linear-gradient(90deg, var(--accent-2) 2px, transparent 2px);
+  background-size: 60px 40px; transform: perspective(260px) rotateX(55deg); transform-origin: bottom; opacity: .22;
+}
+
+/* ---------- typographie pixel (titres uniquement, pour rester lisible) ---------- */
+html .logo, html .hero-name, html .section-title, html .section-kicker, html .stat-num, html .contact-headline,
+html .cmd-line, html .btn, html .cv-btn, html .ptab, html .term-title, html .sheet dt { font-family: var(--font-pixel); }
+html .grad-text, html .section-title {
+  background: none; animation: none; color: var(--gold); -webkit-text-fill-color: currentColor;
+  text-shadow: 4px 4px 0 var(--shadow);
+}
+html .hero-name { font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.35; letter-spacing: 0; text-shadow: 4px 4px 0 var(--shadow); }
+html .section-title { font-size: clamp(1.2rem, 3vw, 1.8rem); letter-spacing: 0; }
+html .section-kicker { font-size: 11px; color: var(--accent-2); }
+html .contact-headline { font-size: clamp(1.05rem, 2.6vw, 1.6rem); line-height: 1.6; }
+html .cmd-line { font-size: 12px; line-height: 1.8; color: var(--gold); }
+html .stat-num { font-size: 2.2rem; }
+html .logo { font-size: 12px; }
+html .term-title { font-size: 9px; }
+
+/* ---------- panneaux façon fenêtres de jeu ---------- */
+html .glass, html .twindow, html .contact-inner, html .contact-row, html .cv-list {
+  border: 3px solid var(--border); border-radius: 0; background: var(--bg-panel);
+  box-shadow: 6px 6px 0 var(--shadow); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html .project-card:hover { border-color: var(--gold); box-shadow: 10px 10px 0 var(--shadow); }
+html .term-bar { border-bottom: 3px solid var(--border); }
+html .term-dots span { border-radius: 0; }
+html .contact-card { background: none; padding: 0; animation: none; border-radius: 0; }
+html .contact-row:hover { border-color: var(--gold); }
+
+/* ---------- boutons « arcade » ---------- */
+html .btn, html .cv-btn, html .theme-toggle, html .ptab {
+  border-radius: 0; border: 3px solid var(--border); box-shadow: 4px 4px 0 var(--shadow);
+}
+html .btn, html .cv-btn, html .ptab { font-size: 10px; line-height: 1.8; }
+html .btn-accent { background: #ff3da5; border-color: #ffd23f; color: #160a38; }
+html .btn-accent:hover { background: #ffd23f; border-color: #ff3da5; color: #160a38; }
+html .cv-btn, html .cv-menu .cv-btn { border: 3px solid #064e3b; background: #34d399; color: #04210f; }
+html .btn:active, html .cv-btn:active, html .ptab:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--shadow); }
+html .ptab { background: var(--bg-panel); color: var(--text-dim); }
+html .ptab.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+html .ptab.active * { color: inherit; background: none; }
+html .project-tabs { display: flex; flex-wrap: wrap; gap: 14px; border: 0; background: none; box-shadow: none; padding: 0; }
+html .nav a, html .nav a.active, html .cv-list a, html .tag, html .chip, html .float-badge, html .statusbar, html .flow-ico { border-radius: 0; }
+html .nav a:hover::before, html .nav a.active::before { content: "▶ "; color: var(--gold); }
+
+/* ---------- hero : fiche personnage ---------- */
+html .avatar, html .avatar-btn { border-radius: 0; }
+html .avatar { image-rendering: auto; box-shadow: 0 0 0 4px var(--gold), 8px 8px 0 var(--shadow); }
+.sheet { display: grid; grid-template-columns: auto 1fr; gap: 16px 18px; margin: 0; padding: 22px; font-size: 13px; }
+.sheet dt { font-size: 9px; line-height: 2.2; color: var(--gold); }
+.sheet dd { margin: 0; color: var(--text-bright); }
+.sheet dd.ok { color: #34d399; }
+:root[data-theme="light"] .sheet dd.ok { color: #047857; }
+
+/* ---------- barres : navigation, XP, HUD ---------- */
+html .topbar { background: var(--bg); border-bottom: 3px solid var(--border); }
+html .progress { height: 7px; bottom: -7px; box-shadow: none;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 15px); }
+html .statusbar { background: var(--bg); border: 3px solid var(--border); }
+html .sb-path { color: var(--accent-2); }
+html .section-line { height: 4px; background: repeating-linear-gradient(90deg, var(--border) 0 10px, transparent 10px 16px); }
+html .marquee { border-block: 3px solid var(--border-dim); }
+html .marquee-item { border-radius: 0; border-width: 2px; }
+
+/* ---------- galeries ---------- */
+html .pg-main, html .pg-thumb, html .pg-thumb img, html .pg-nav, html .pg-count, html .pg-expand { border-radius: 0; }
+html .pg-thumb.active { border-color: var(--gold); outline: 2px solid var(--gold); }
+
+@media (max-width: 620px) {
+  html .logo { font-size: 10px; }
+  html .topbar-inner { gap: 6px; padding: 0 10px; }
+  html .nav a { font-size: 11px; padding: 5px 4px; }
+  html .nav a::before { display: none; }
+  html .btn { font-size: 9px; }
+  .sheet { padding: 16px; gap: 12px; font-size: 12px; }
+}
+
+/* sur mobile, le titre ne doit pas passer sous la barre du haut */
+@media (max-width: 620px) { html .hero { padding-top: 84px; } }
