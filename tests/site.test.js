@@ -159,7 +159,7 @@ describe('cv-menu.js', () => {
     const links = await p.$$eval('#cv-list a', (a) => a.map((x) => [x.getAttribute('href'), x.getAttribute('download')]));
     assert.deepEqual(links, [
       ['assets/cv-fr.pdf', 'Cedric-Tiavina-CV-FR.pdf'],
-      ['assets/cv-eng.pdf', 'cv-eng.pdf'],  
+      ['assets/cv-eng.pdf', 'Cedric-Tiavina-CV-EN.pdf'],  
     ]);
   }));
 });
