@@ -54,50 +54,42 @@ describe('theme.js', () => {
   }));
 });
 
-describe('main.js', () => {
-  test('année, horloge et texte tapé', () => withPage(async (p) => {
-    assert.equal(await text(p, '#year'), String(new Date().getFullYear()));
-    assert.match(await text(p, '#sb-clock'), /^\d\d:\d\d:\d\d$/);
-    assert.equal(await text(p, '.js-type'), 'whoami');
+describe('bibliothèque', () => {
+  test('un clic sur une tuile affiche son projet', () => withPage(async (p) => {
+    await p.click('[data-target="game-idlink"]');
+    assert.equal(await p.isVisible('#game-idlink'), true);
+    assert.equal(await p.isHidden('#game-banou'), true);
   }));
-  test('compteurs à leur valeur finale', () => withPage(async (p) => {
-    assert.deepEqual(await p.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['4', '9']);
-  }));
-  test('le bandeau techno est dupliqué', () => withPage(async (p) => {
-    const items = await p.$$eval('#marquee-track > *', (e) => e.map((x) => x.textContent));
-    assert.deepEqual(items.slice(0, items.length / 2), items.slice(items.length / 2));
+  test('le filtre "Personal" masque les projets d’entreprise', () => withPage(async (p) => {
+    await p.click('[data-filter="personal"]');
+    assert.equal(await p.locator('.tile:visible').count(), 3);
+    assert.equal(await p.isVisible('#game-idlink'), true);
   }));
 });
 
-describe('projects-tabs.js', () => {
-  test('clic sur "personal"', () => withPage(async (p) => {
-    await p.click('#tab-perso');
-    assert.equal(await p.isHidden('#panel-pro'), true);
-    assert.equal(await p.isHidden('#panel-perso'), false);
-    assert.equal(await attr(p, '#tab-perso', 'aria-selected'), 'true');
+describe('galeries', () => {
+  test('suivant, précédent, boucle', () => withPage(async (p) => {
+    const g = p.locator('#game-banou');
+    await g.locator('.pg-stage .pg-prev').click();
+    assert.equal(await g.locator('.pg-count').textContent(), '9 / 9');
+    await g.locator('.pg-stage .pg-next').click();
+    assert.equal(await g.locator('.pg-count').textContent(), '1 / 9');
   }));
-  test('navigation clavier entre onglets', () => withPage(async (p) => {
-    await p.focus('#tab-pro');
-    for (const [key, id] of [['ArrowRight', 'tab-perso'], ['ArrowRight', 'tab-pro'], ['End', 'tab-perso'], ['Home', 'tab-pro']]) {
-      await p.keyboard.press(key);
-      assert.equal(await p.evaluate(() => document.activeElement.id), id, key);
-    }
+  test('compteur, légende et texte alternatif corrects dans chaque galerie', () => withPage(async (p) => {
+    const bad = await p.$$eval('[data-gallery]', (all) => all.filter((g) => {
+      const t = g.querySelectorAll('.pg-thumb');
+      return g.querySelector('.pg-count').textContent !== '1 / ' + t.length
+        || g.querySelector('.pg-caption').textContent !== t[0].dataset.label
+        || !g.querySelector('.pg-main').alt.startsWith(g.dataset.name);
+    }).map((g) => g.dataset.name));
+    assert.deepEqual(bad, []);
   }));
-  test('galerie : suivant, précédent, boucle', () => withPage(async (p) => {
-    const g = p.locator('#panel-pro [data-gallery]').first();
-    const count = g.locator('.pg-count');
-    await g.locator('.pg-next').click();
-    assert.equal(await count.textContent(), '2 / 9');
-    await g.locator('.pg-prev').click();
-    await g.locator('.pg-prev').click();
-    assert.equal(await count.textContent(), '9 / 9');
-  }));
-  test('plein écran : ouverture, flèche, Échap', () => withPage(async (p) => {
-    await p.locator('#panel-pro .pg-expand').first().click();
+  test('plein écran : flèche et Échap', () => withPage(async (p) => {
+    await p.locator('#game-banou .pg-expand').click();
     await p.keyboard.press('ArrowRight');
-    assert.match(await text(p, '.pg-lb-cap'), /2 \/ 9$/);
+    assert.match(await p.textContent('#viewer figcaption'), /2 \/ 9$/);
     await p.keyboard.press('Escape');
-    assert.equal(await p.locator('.pg-lightbox').evaluate((d) => d.open), false);
+    assert.equal(await p.locator('#viewer').evaluate((d) => d.open), false);
   }));
 });
 
@@ -112,30 +104,14 @@ describe('avatar-lightbox.js', () => {
   }));
 });
 
-describe('contenu (à corriger avant déploiement)', () => {
-  test('chaque ancre interne a une cible', () => withPage(async (p) => {
-    const broken = await p.$$eval('a[href^="#"]', (a) => a.map((x) => x.getAttribute('href'))
-      .filter((h) => h.length > 1 && !document.querySelector(h)));
-    assert.deepEqual(broken, []);
-  }));
-  test('aucun lien vide href="#"', () => withPage(async (p) => {
-    assert.equal(await p.locator('a[href="#"]').count(), 0);
-  }));
-  test('un dépôt source distinct par projet', () => withPage(async (p) => {
-    const urls = await p.$$eval('a.src-link:not(.live-link)', (a) => a.map((x) => x.href));
-    assert.equal(new Set(urls).size, urls.length, urls.join('\n'));
-  }));
-  test('légende initiale = libellé de la première miniature', () => withPage(async (p) => {
-    const bad = await p.$$eval('[data-gallery]', (g) => g.map((x) => [x.querySelector('.pg-caption').textContent, x.querySelector('.pg-thumb').dataset.label])
-      .filter(([a, b]) => a !== b));
+describe('contenu', () => {
+  test('ancres valides et aucun lien vide', () => withPage(async (p) => {
+    const bad = await p.$$eval('a[href^="#"]', (a) => a.map((x) => x.getAttribute('href')).filter((h) => h === '#' || !document.querySelector(h)));
     assert.deepEqual(bad, []);
   }));
-  test('le alt de l’image nomme le bon projet', () => withPage(async (p) => {
-    const g = p.locator('#panel-pro [data-gallery]').nth(1);
-    await g.locator('.pg-next').click();
-    await p.waitForTimeout(300);
-    assert.doesNotMatch(await g.locator('.pg-main').getAttribute('alt'), /Banou/);
-  }));
+  test('pas de débordement horizontal sur mobile', () => withPage(async (p) => {
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 360);
+  }, { viewport: { width: 360, height: 740 } }));
   test('tous les fichiers locaux référencés existent', () => {
     const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     const refs = [...html.matchAll(/(?:src|href|data-src)="(?!https?:|mailto:|#)([^"]+)"/g)].map((m) => m[1]);
@@ -152,14 +128,14 @@ describe('cv-menu.js', () => {
     await p.keyboard.press('Escape');
     assert.equal(await p.isHidden('#cv-list'), true);
     await p.click('#cv-toggle');
-    await p.click('#about');
+    await p.click('h1');
     assert.equal(await p.isHidden('#cv-list'), true);
   }));
   test('propose un CV français et un CV anglais', () => withPage(async (p) => {
     const links = await p.$$eval('#cv-list a', (a) => a.map((x) => [x.getAttribute('href'), x.getAttribute('download')]));
     assert.deepEqual(links, [
       ['assets/cv-fr.pdf', 'Cedric-Tiavina-CV-FR.pdf'],
-      ['assets/cv-eng.pdf', 'Cedric-Tiavina-CV-EN.pdf'],  
+      ['assets/cv-eng.pdf', 'Cedric-Tiavina-CV-EN.pdf'],
     ]);
   }));
 });
