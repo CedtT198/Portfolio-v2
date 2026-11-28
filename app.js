@@ -14,6 +14,10 @@
     img.addEventListener('error', hide);
   });
 
+  /* ---------- tech marquee: duplicate the items for a seamless loop ---------- */
+  var track = $('#marquee-track');
+  $$('.marquee-item', track).forEach(function (item) { track.appendChild(item.cloneNode(true)); });
+
   /* ---------- library: select a project, filter by kind ---------- */
   var tiles = $$('.tile');
   function select(tile) {
