@@ -16,9 +16,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js');</script>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="cv-menu-styles.css" />
-  <link rel="stylesheet" href="projects-tabs.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,20 +33,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
 
-  <!-- ============ BACKGROUND FX ============ -->
-  <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-
-  <!-- ============ TOP BAR ============ -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="logo" href="#top" aria-label="back to top">cedric<span>:~$</span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#about">./about</a>
-        <!-- <a href="#skills">./skills</a> -->
-        <a href="#projects" class="nav-hl">./projects</a>
-        <a href="#contact">./contact</a>
+        <a href="#home">Home</a><a href="#library">Library</a><a href="#profile">Profile</a><a href="#messages">Messages</a>
       </nav>
       <div class="cv-menu" id="cv-menu">
         <button class="cv-btn" id="cv-toggle" type="button" aria-expanded="false" aria-controls="cv-list">↓ Download CV ▾</button>
@@ -57,371 +48,159 @@
         </ul>
       </div>
     </div>
-    <div class="progress" id="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero container" id="top">
-      <div class="hero-copy">
-        <p class="hero-prompt">
-          <span class="hp-user">cedric</span><span class="hp-dim">:~$ </span><span class="js-type" data-text="whoami"></span><span class="cursor" aria-hidden="true"></span>
-        </p>
-
-        <!-- photo + name -->
-        <div class="hero-id hero-reveal" style="--d:.05s">
-          <button class="avatar-btn" id="avatar-btn" type="button" aria-label="Zoom photo" aria-haspopup="dialog">
-            <img class="avatar" id="avatar-img" src="assets/photo.png" alt="Cedric's profile picture" width="64" height="64">
-          </button>
-          <h1 class="hero-name">Cedric <span class="grad-text">Tiavina</span></h1>
-        </div>
-
-        <p class="hero-role hero-reveal" style="--d:.15s">
-          Software Developer
-          <span class="chip chip-accent"><span class="pulse-dot" aria-hidden="true"></span>Open to work</span>
-        </p>
-        <p class="hero-tagline hero-reveal" style="--d:.25s">I design and build systems from the database all the way to the deployment.</p>
-        <!-- <div class="hero-chips hero-reveal" style="--d:.35s">
-          <span class="chip">TypeScript · JS · Java · Php</span>
-          <span class="chip">MySQL · PostgreSQL</span>
-          <span class="chip">Docker · Kubernetes</span>
-          <span class="chip">Github</span>
-        </div> -->
-        <div class="hero-cta hero-reveal" style="--d:.45s">
-          <a class="btn btn-accent magnetic" href="#projects">view projects →</a>
-          <!-- <a class="btn magnetic" href="#skills">see more skills</a> -->
-          <!-- <a class="btn magnetic" href="#contact">get in touch</a> -->
-        </div>
-      </div>
-
-      <div class="hero-visual hero-reveal" style="--d:.3s" aria-hidden="true">
-        <span class="orbit"></span><span class="orbit o2"></span>
-        <div class="code-card glass">
-          <div class="term-bar">
-            <span class="term-dots"><span></span><span></span><span></span></span>
-            <span class="term-title">cedric.ts</span>
-          </div>
-<pre class="code"><span class="c">// who am i</span>
-<span class="k">const</span> cedric = {
-  <span class="p">role</span>: <span class="s">"Backend Developer"</span>,
-  <span class="p">stack</span>: [<span class="s">"NestJS"</span>, <span class="s">"Spring Boot"</span>],
-  <span class="p">data</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>],
-  <span class="p">ships</span>: <span class="s">"DB → deployment"</span>,
-  <span class="p">openToWork</span>: <span class="b">true</span>,
-};</pre>
-        </div>
-        <span class="float-badge fb1">TypeScript</span>
-        <span class="float-badge fb2">Docker</span>
-        <span class="float-badge fb3">PostgreSQL</span>
-        <span class="float-badge fb4">NestJS</span>
-      </div>
+    <section class="hero wrap" id="home">
+      <button class="avatar-btn" id="avatar-btn" type="button" aria-label="Zoom photo" aria-haspopup="dialog">
+        <img id="avatar-img" src="assets/photo.png" alt="Cedric's profile picture" width="96" height="96">
+      </button>
+      <p class="status"><span></span>Open to work</p>
+      <h1>Cedric Tiavina</h1>
+      <p class="lead">Software Developer. I design and build systems from the database all the way to the deployment.</p>
+      <div class="actions"><a class="btn primary" href="#library">▶ Browse projects</a><a class="btn" href="#messages">Say hello</a></div>
     </section>
 
-    <!-- ============ TECH MARQUEE ============ -->
-    <div class="marquee reveal" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track">
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/typescript.svg" alt="" width="18" height="18" loading="lazy" decoding="async">TypeScript</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/nestjs.svg" alt="" width="18" height="18" loading="lazy" decoding="async">NestJS</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/java.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Java</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/spring.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Spring Boot</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/postgresql.svg" alt="" width="18" height="18" loading="lazy" decoding="async">PostgreSQL</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/mysql.svg" alt="" width="18" height="18" loading="lazy" decoding="async">MySQL</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/sqlite.svg" alt="" width="18" height="18" loading="lazy" decoding="async">SQLite</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/redis.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Redis</span>
-        <span class="marquee-item"><img class="mi-logo mi-invert" src="assets/logos/apachekafka.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Kafka</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/docker.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Docker</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/kubernetes.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Kubernetes</span>
-        <span class="marquee-item"><svg class="mi-logo mi-oauth" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6l7-3z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5V16"/></svg>OAuth 2.0</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/react.svg" alt="" width="18" height="18" loading="lazy" decoding="async">React</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/laravel.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Laravel</span>
-        <span class="marquee-item"><img class="mi-logo" src="assets/logos/githubactions.svg" alt="" width="18" height="18" loading="lazy" decoding="async">GitHub Actions</span>
+    <section class="wrap section" id="library">
+      <div class="section-head">
+        <h2>My library</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="company" aria-pressed="false">For companies</button>
+          <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+        </div>
       </div>
-    </div>
+      <div class="shelf"><button class="tile t-banou" type="button" data-kind="company" data-target="game-banou" aria-controls="game-banou" aria-pressed="true"><img src="assets/banou-creation/welcome.webp" alt="" loading="lazy"><span class="tile-text"><b>Banou Creation</b><small>Shop website</small></span></button><button class="tile t-cocorico" type="button" data-kind="company" data-target="game-cocorico" aria-controls="game-cocorico" aria-pressed="false"><img src="assets/erp-cocorico/dashboard.webp" alt="" loading="lazy"><span class="tile-text"><b>ERP for Cocorico HR</b><small>Restaurant HR ERP</small></span></button><button class="tile t-idlink" type="button" data-kind="personal" data-target="game-idlink" aria-controls="game-idlink" aria-pressed="false"><img src="assets/idlink/get-started.webp" alt="" loading="lazy"><span class="tile-text"><b>IAM/SSO Platform</b><small>Identity platform</small></span></button><button class="tile t-school" type="button" data-kind="personal" data-target="game-school" aria-controls="game-school" aria-pressed="false"><img src="assets/erp-school/dashboard.webp" alt="" loading="lazy"><span class="tile-text"><b>ERP for School</b><small>School ERP</small></span></button><button class="tile t-portfolio" type="button" data-kind="personal" data-target="game-portfolio" aria-controls="game-portfolio" aria-pressed="false"><span class="tile-text"><b>Portfolio-v2</b><small>My website</small></span></button></div>
+      <article class="game selected" id="game-banou">
+        <div class="game-info">
+          <p class="eyebrow">Built for a company</p>
+          <h3>Banou Creation</h3>
+          <p>A website for handmade crochet items sold by an American client on his eBay shop. The client can add and remove products himself, and fully customize the front styles of every section of the home page in the backoffice.</p>
+          <div class="tags"><span class="tag"><img class="tag-logo" src="assets/logos/html5.svg" alt="" width="14" height="14" loading="lazy" decoding="async">HTML</span><span class="tag"><img class="tag-logo" src="assets/logos/css3.svg" alt="" width="14" height="14" loading="lazy" decoding="async">CSS</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span><span class="tag"><img class="tag-logo" src="assets/logos/sqlite.svg" alt="" width="14" height="14" loading="lazy" decoding="async">SQLite</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div>
+          <p class="note">deployed on my own Oracle private server</p>
+          <div class="actions"><a class="btn primary" href="https://crochet-by-banou.duckdns.org" target="_blank" rel="noopener noreferrer">view live ↗</a></div>
+        </div>
+        <div class="gallery" data-gallery data-name="Banou Creation">
+          <div class="pg-stage">
+            <img class="pg-main" src="assets/banou-creation/welcome.webp" alt="Banou Creation — welcome" loading="lazy" decoding="async">
+            <button class="pg-nav pg-prev" type="button" aria-label="Previous image">‹</button>
+            <button class="pg-nav pg-next" type="button" aria-label="Next image">›</button>
+            <button class="pg-expand" type="button" aria-label="Full screen">⤢</button>
+          </div>
+          <p class="pg-info"><span class="pg-caption">welcome</span><span class="pg-count" aria-live="polite">1 / 9</span></p>
+          <div class="pg-thumbs"><button class="pg-thumb active" type="button" aria-pressed="true" data-src="assets/banou-creation/welcome.webp" data-label="welcome"><img src="assets/banou-creation/welcome.webp" alt="welcome" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/about-us.webp" data-label="about us"><img src="assets/banou-creation/about-us.webp" alt="about us" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/catalog.webp" data-label="catalog"><img src="assets/banou-creation/catalog.webp" alt="catalog" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/login-form.webp" data-label="backoffice · login form"><img src="assets/banou-creation/login-form.webp" alt="backoffice · login form" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/crud-products.webp" data-label="backoffice · products"><img src="assets/banou-creation/crud-products.webp" alt="backoffice · products" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/crud-discount.webp" data-label="backoffice · discounts"><img src="assets/banou-creation/crud-discount.webp" alt="backoffice · discounts" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/edit-content.webp" data-label="backoffice · edit content"><img src="assets/banou-creation/edit-content.webp" alt="backoffice · edit content" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/edit-text-style.webp" data-label="backoffice · text style"><img src="assets/banou-creation/edit-text-style.webp" alt="backoffice · text style" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/banou-creation/update-bg-sections.webp" data-label="backoffice · section backgrounds"><img src="assets/banou-creation/update-bg-sections.webp" alt="backoffice · section backgrounds" loading="lazy" decoding="async"></button></div>
+        </div>
+      </article><article class="game" id="game-cocorico">
+        <div class="game-info">
+          <p class="eyebrow">Built for a company</p>
+          <h3>ERP for Cocorico HR</h3>
+          <p>An ERP application I'm building for a local restaurant in my country. It helps the team manage their staff: employee records, schedules and day-to-day HR operations, and everything related to HR all in one place.</p>
+          <div class="tags"><span class="tag"><img class="tag-logo" src="assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">TypeScript</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span><span class="tag"><img class="tag-logo" src="assets/logos/python.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Python</span><span class="tag"><img class="tag-logo" src="assets/logos/mysql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MySQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div>
+          <p class="note">currently in development, live soon</p>
+          <div class="actions"><a class="btn" href="https://github.com/CedtT198/ERP-HR" target="_blank" rel="noopener noreferrer">view source →</a></div>
+        </div>
+        <div class="gallery" data-gallery data-name="ERP for Cocorico HR">
+          <div class="pg-stage">
+            <img class="pg-main" src="assets/erp-cocorico/dashboard.webp" alt="ERP for Cocorico HR — global dashboard & homepage" loading="lazy" decoding="async">
+            <button class="pg-nav pg-prev" type="button" aria-label="Previous image">‹</button>
+            <button class="pg-nav pg-next" type="button" aria-label="Next image">›</button>
+            <button class="pg-expand" type="button" aria-label="Full screen">⤢</button>
+          </div>
+          <p class="pg-info"><span class="pg-caption">global dashboard & homepage</span><span class="pg-count" aria-live="polite">1 / 11</span></p>
+          <div class="pg-thumbs"><button class="pg-thumb active" type="button" aria-pressed="true" data-src="assets/erp-cocorico/dashboard.webp" data-label="global dashboard & homepage"><img src="assets/erp-cocorico/dashboard.webp" alt="global dashboard & homepage" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/emp_chart.webp" data-label="employee chart"><img src="assets/erp-cocorico/emp_chart.webp" alt="employee chart" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/emp_management.webp" data-label="employee management section"><img src="assets/erp-cocorico/emp_management.webp" alt="employee management section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/attendance_management.webp" data-label="attendance management section"><img src="assets/erp-cocorico/attendance_management.webp" alt="attendance management section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/leave.webp" data-label="leave management section"><img src="assets/erp-cocorico/leave.webp" alt="leave management section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/payroll_management.webp" data-label="payroll management section"><img src="assets/erp-cocorico/payroll_management.webp" alt="payroll management section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/recruitment_section.webp" data-label="recruitment pipeline section"><img src="assets/erp-cocorico/recruitment_section.webp" alt="recruitment pipeline section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/onboarding.webp" data-label="onboarding section"><img src="assets/erp-cocorico/onboarding.webp" alt="onboarding section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/offboarding.webp" data-label="offboarding section"><img src="assets/erp-cocorico/offboarding.webp" alt="offboarding section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/project_management.webp" data-label="project management section"><img src="assets/erp-cocorico/project_management.webp" alt="project management section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-cocorico/ticket_management.webp" data-label="ticket management section"><img src="assets/erp-cocorico/ticket_management.webp" alt="ticket management section" loading="lazy" decoding="async"></button></div>
+        </div>
+      </article><article class="game" id="game-idlink">
+        <div class="game-info">
+          <p class="eyebrow">Personal project</p>
+          <h3>IAM/SSO Platform</h3>
+          <p>A multi-tenant identity and single sign-on platform for applications. A NestJS API manages developer and end-user identities, tenant membership, app roles and audit records, while Ory Hydra handles the OAuth 2.0 / OpenID Connect flows. A React dashboard lets developers configure their apps.</p>
+          <div class="tags"><span class="tag"><img class="tag-logo" src="assets/logos/react.svg" alt="" width="14" height="14" loading="lazy" decoding="async">React</span><span class="tag"><img class="tag-logo" src="assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">TypeScript</span><span class="tag"><img class="tag-logo" src="assets/logos/nestjs.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Nest</span><span class="tag"><img class="tag-logo" src="assets/logos/postgresql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">PostgreSQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/ory.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Ory Hydra</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div>
+          <p class="note">deployed on my own Oracle private server</p>
+          <div class="actions"><a class="btn primary" href="https://dashboard.idlink.duckdns.org/" target="_blank" rel="noopener noreferrer">view live ↗</a><a class="btn" href="https://github.com/CedtT198/IDLink" target="_blank" rel="noopener noreferrer">view source →</a></div>
+        </div>
+        <div class="gallery" data-gallery data-name="IAM/SSO Platform">
+          <div class="pg-stage">
+            <img class="pg-main" src="assets/idlink/get-started.webp" alt="IAM/SSO Platform — get-started & tutorial page" loading="lazy" decoding="async">
+            <button class="pg-nav pg-prev" type="button" aria-label="Previous image">‹</button>
+            <button class="pg-nav pg-next" type="button" aria-label="Next image">›</button>
+            <button class="pg-expand" type="button" aria-label="Full screen">⤢</button>
+          </div>
+          <p class="pg-info"><span class="pg-caption">get-started & tutorial page</span><span class="pg-count" aria-live="polite">1 / 14</span></p>
+          <div class="pg-thumbs"><button class="pg-thumb active" type="button" aria-pressed="true" data-src="assets/idlink/get-started.webp" data-label="get-started & tutorial page"><img src="assets/idlink/get-started.webp" alt="get-started & tutorial page" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/login.webp" data-label="login"><img src="assets/idlink/login.webp" alt="login" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/tutorial.webp" data-label="tutorial"><img src="assets/idlink/tutorial.webp" alt="tutorial" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/tenants.webp" data-label="tenants management"><img src="assets/idlink/tenants.webp" alt="tenants management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/app.webp" data-label="applications management"><img src="assets/idlink/app.webp" alt="applications management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/app-set.webp" data-label="application settings"><img src="assets/idlink/app-set.webp" alt="application settings" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/users.webp" data-label="users management"><img src="assets/idlink/users.webp" alt="users management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/login-theme.webp" data-label="edit login theme form"><img src="assets/idlink/login-theme.webp" alt="edit login theme form" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/email-template.webp" data-label="edit email template form"><img src="assets/idlink/email-template.webp" alt="edit email template form" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/mfa.webp" data-label="multi-factor authentication"><img src="assets/idlink/mfa.webp" alt="multi-factor authentication" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/log-details.webp" data-label="logs"><img src="assets/idlink/log-details.webp" alt="logs" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/docs.webp" data-label="full documentation of the platform with multiple languages"><img src="assets/idlink/docs.webp" alt="full documentation of the platform with multiple languages" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/profile.webp" data-label="user profile"><img src="assets/idlink/profile.webp" alt="user profile" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/idlink/sub.webp" data-label="subscription"><img src="assets/idlink/sub.webp" alt="subscription" loading="lazy" decoding="async"></button></div>
+        </div>
+      </article><article class="game" id="game-school">
+        <div class="game-info">
+          <p class="eyebrow">Personal project</p>
+          <h3>ERP for School</h3>
+          <p>An ERP to manage a school: students, staff, classes and administration. A project that really matters in developing countries, which still need digitalization across many sectors.</p>
+          <div class="tags"><span class="tag"><img class="tag-logo" src="assets/logos/laravel.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Laravel</span><span class="tag"><img class="tag-logo" src="assets/logos/livewire.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Livewire</span><span class="tag"><img class="tag-logo" src="assets/logos/blade.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Blade</span><span class="tag"><img class="tag-logo" src="assets/logos/mysql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MySQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div>
+          <p class="note">currently in development, live soon</p>
+          <div class="actions"><a class="btn" href="https://github.com/CedtT198/ERP-School" target="_blank" rel="noopener noreferrer">view source →</a></div>
+        </div>
+        <div class="gallery" data-gallery data-name="ERP for School">
+          <div class="pg-stage">
+            <img class="pg-main" src="assets/erp-school/dashboard.webp" alt="ERP for School — dashboard" loading="lazy" decoding="async">
+            <button class="pg-nav pg-prev" type="button" aria-label="Previous image">‹</button>
+            <button class="pg-nav pg-next" type="button" aria-label="Next image">›</button>
+            <button class="pg-expand" type="button" aria-label="Full screen">⤢</button>
+          </div>
+          <p class="pg-info"><span class="pg-caption">dashboard</span><span class="pg-count" aria-live="polite">1 / 13</span></p>
+          <div class="pg-thumbs"><button class="pg-thumb active" type="button" aria-pressed="true" data-src="assets/erp-school/dashboard.webp" data-label="dashboard"><img src="assets/erp-school/dashboard.webp" alt="dashboard" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/school-set.webp" data-label="school settings"><img src="assets/erp-school/school-set.webp" alt="school settings" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/classes.webp" data-label="classes management"><img src="assets/erp-school/classes.webp" alt="classes management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/teachers-management.webp" data-label="teachers management"><img src="assets/erp-school/teachers-management.webp" alt="teachers management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/students-management.webp" data-label="students management"><img src="assets/erp-school/students-management.webp" alt="students management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/staff-management.webp" data-label="school staff management"><img src="assets/erp-school/staff-management.webp" alt="school staff management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/finance-management.webp" data-label="school finance management"><img src="assets/erp-school/finance-management.webp" alt="school finance management" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/supporting-stud.webp" data-label="supporting students section"><img src="assets/erp-school/supporting-stud.webp" alt="supporting students section" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/director-section.webp" data-label="directors section (when a director logged in)"><img src="assets/erp-school/director-section.webp" alt="directors section (when a director logged in)" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/teacher-section.webp" data-label="teachers section (when a teacher logged in)"><img src="assets/erp-school/teacher-section.webp" alt="teachers section (when a teacher logged in)" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/parent-section.webp" data-label="parents section (when a parent logged in)"><img src="assets/erp-school/parent-section.webp" alt="parents section (when a parent logged in)" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/family-request.webp" data-label="family can request thing"><img src="assets/erp-school/family-request.webp" alt="family can request thing" loading="lazy" decoding="async"></button><button class="pg-thumb" type="button" aria-pressed="false" data-src="assets/erp-school/student-section.webp" data-label="students section (when a student logged in)"><img src="assets/erp-school/student-section.webp" alt="students section (when a student logged in)" loading="lazy" decoding="async"></button></div>
+        </div>
+      </article><article class="game no-gallery" id="game-portfolio">
+        <div class="game-info">
+          <p class="eyebrow">Personal project</p>
+          <h3>Portfolio-v2</h3>
+          <p>A website showcasing my work and personal projects.</p>
+          <div class="tags"><span class="tag"><img class="tag-logo" src="assets/logos/html5.svg" alt="" width="14" height="14" loading="lazy" decoding="async">HTML</span><span class="tag"><img class="tag-logo" src="assets/logos/css3.svg" alt="" width="14" height="14" loading="lazy" decoding="async">CSS</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span></div>
+          
+          <div class="actions"></div>
+        </div>
+        
+      </article>
+    </section>
 
-    <!-- ============ 01 · ABOUT ============ -->
-    <section class="section container" id="about">
-      <div class="section-head reveal">
-        <span class="section-kicker">// 01</span>
-        <h2 class="section-title">ABOUT</h2>
-        <span class="section-line" aria-hidden="true"></span>
-      </div>
-
+    <section class="wrap section" id="profile">
+      <h2>Player profile</h2>
       <div class="bento">
-        <div class="glass spot b-main reveal from-left">
-          <p class="about-lead">I'm a recent graduate backend developer with hands-on experience.</p>
-          <p class="about-p">I design and build systems from the database all the way to the deployment.</p>
-          <p class="about-p">I've already completed internships in companies, and I recently worked with a restaurant to build an ERP application that will help manage their HR department.</p>
+        <div class="card wide">
+          <p class="big">I'm a recent graduate backend developer with hands-on experience.</p>
+          <p>I've already completed internships in companies, and I recently worked with a restaurant to build an ERP application that will help manage their HR department.</p>
         </div>
-
-        <div class="glass spot b-stat reveal zoom" style="--d:.1s">
-          <span class="stat-num grad-text" data-count="4">0</span>
-          <span class="stat-label">projects built</span>
+        <div class="card"><h3>End to end</h3>
+          <ol class="path"><li><b>Database</b>PostgreSQL · MySQL</li><li><b>API</b>NestJS · Spring</li><li><b>CI/CD</b>GitHub Actions</li><li><b>Deploy</b>Docker · K8s</li></ol>
         </div>
-        <div class="glass spot b-stat reveal zoom" style="--d:.2s">
-          <span class="stat-num grad-text" data-count="9">0</span>
-          <span class="stat-label">areas of expertise</span>
-        </div>
-
-        <div class="glass spot b-flow reveal from-right" style="--d:.15s">
-          <p class="b-title"># my scope, end to end</p>
-          <div class="flow">
-            <div class="flow-node"><span class="flow-ico" style="--i:0">⛁</span><b>Database</b><span>PostgreSQL · MySQL</span></div>
-            <span class="flow-link" style="--i:0"></span>
-            <div class="flow-node"><span class="flow-ico" style="--i:1">⚙</span><b>API</b><span>NestJS · Spring</span></div>
-            <span class="flow-link" style="--i:1"></span>
-            <div class="flow-node"><span class="flow-ico" style="--i:2">⟳</span><b>CI/CD</b><span>GitHub Actions</span></div>
-            <span class="flow-link" style="--i:2"></span>
-            <div class="flow-node"><span class="flow-ico" style="--i:3">☁</span><b>Deploy</b><span>Docker · K8s</span></div>
-          </div>
-        </div>
-
-        <!-- <div class="glass spot b-timeline reveal" style="--d:.1s">
-          <p class="b-title"># path so far</p>
-          <div class="tl">
-            <div class="tl-item"><b>Recent graduate</b><span>Backend developer, hands-on mindset</span></div>
-            <div class="tl-item"><b>Company internships</b><span>Real-world experience in teams</span></div>
-            <div class="tl-item"><b>ERP for a restaurant</b><span>HR management application</span></div>
-          </div>
-        </div> -->
+        <div class="card full"><h3>Equipped tech</h3><ul class="chips"><li>TypeScript</li><li>NestJS</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Redis</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>OAuth 2.0</li><li>React</li><li>Laravel</li><li>GitHub Actions</li></ul></div>
       </div>
     </section>
 
-    <!-- ============ 02 · SKILLS ============ -->
-    <!-- <section class="section container" id="skills">
-      <div class="section-head reveal">
-        <span class="section-kicker">// 02</span>
-        <h2 class="section-title">SKILLS</h2>
-        <span class="section-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="skills-grid">
-        <div class="glass spot skill-card sk-2 reveal"><div class="skill-head"><span class="skill-ico">{ }</span><span class="skill-flag">--languages</span></div>
-          <div class="skill-chips"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">SQL</span></div></div>
-        <div class="glass spot skill-card sk-4 reveal" style="--d:.08s"><div class="skill-head"><span class="skill-ico">◈</span><span class="skill-flag">--frameworks</span></div>
-          <div class="skill-chips"><span class="tag">NestJS</span><span class="tag">Express.js</span><span class="tag">Spring Boot</span><span class="tag">Laravel</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vue.js</span></div></div>
-
-        <div class="glass spot skill-card sk-3 reveal"><div class="skill-head"><span class="skill-ico">⇄</span><span class="skill-flag">--api &amp; backend</span></div>
-          <div class="skill-chips"><span class="tag">OAuth 2.0</span><span class="tag">JWT</span><span class="tag">REST APIs</span><span class="tag">OpenAPI / Swagger</span><span class="tag">Validation (DTO)</span><span class="tag">versioning</span><span class="tag">Idempotency</span></div></div>
-        <div class="glass spot skill-card sk-3 reveal" style="--d:.08s"><div class="skill-head"><span class="skill-ico">⛁</span><span class="skill-flag">--data</span></div>
-          <div class="skill-chips"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">ORM</span><span class="tag">Flyway</span></div></div>
-
-        <div class="glass spot skill-card sk-2 reveal"><div class="skill-head"><span class="skill-ico">✉</span><span class="skill-flag">--messaging</span></div>
-          <div class="skill-chips"><span class="tag">Kafka</span><span class="tag">message queues</span><span class="tag">background jobs</span><span class="tag">event-driven architecture</span></div></div>
-        <div class="glass spot skill-card sk-4 reveal" style="--d:.08s"><div class="skill-head"><span class="skill-ico">⇪</span><span class="skill-flag">--scalability</span></div>
-          <div class="skill-chips"><span class="tag">load balancing</span><span class="tag">reverse proxy (Nginx)</span><span class="tag">horizontal scaling</span><span class="tag">caching strategies</span><span class="tag">connection pooling</span><span class="tag">graceful shutdown</span></div></div>
-
-        <div class="glass spot skill-card sk-2 reveal"><div class="skill-head"><span class="skill-ico">✓</span><span class="skill-flag">--testing</span></div>
-          <div class="skill-chips"><span class="tag">Unit tests</span><span class="tag">integration tests</span><span class="tag">e2e</span><span class="tag">Testcontainers</span><span class="tag">load testing (k6)</span><span class="tag">API testing (Postman)</span></div></div>
-        <div class="glass spot skill-card sk-2 reveal" style="--d:.08s"><div class="skill-head"><span class="skill-ico">⌘</span><span class="skill-flag">--devops</span></div>
-          <div class="skill-chips"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">CI/CD (GitHub Actions)</span><span class="tag">Oracle Cloud</span><span class="tag">Vercel</span></div></div>
-        <div class="glass spot skill-card sk-2 reveal" style="--d:.16s"><div class="skill-head"><span class="skill-ico">◉</span><span class="skill-flag">--observability</span></div>
-          <div class="skill-chips"><span class="tag">structured logging</span><span class="tag">health checks</span><span class="tag">metrics</span><span class="tag">monitoring</span></div></div>
-      </div>
-      <p class="skills-footnote reveal"># tools and practices reflected in the projects below</p>
-    </section> -->
-
-
-    <!-- ============ 03 · PROJECTS ============ -->
-    <section class="section container" id="projects">
-      <div class="section-head reveal">
-        <span class="section-kicker">// 03</span>
-        <h2 class="section-title">PROJECTS</h2>
-        <span class="section-line" aria-hidden="true"></span>
-      </div>
-
-      <!-- tabs -->
-      <div class="project-tabs reveal" role="tablist" aria-label="Project categories">
-        <button class="ptab active" role="tab" id="tab-pro" aria-selected="true" aria-controls="panel-pro" type="button">
-          <span class="ptab-cmd">./</span>for company <span class="ptab-count">2</span>
-        </button>
-        <button class="ptab" role="tab" id="tab-perso" aria-selected="false" aria-controls="panel-perso" tabindex="-1" type="button">
-          <span class="ptab-cmd">./</span>personal <span class="ptab-count">3</span>
-        </button>
-      </div>
-
-      <!-- PANEL 1 · professional projects -->
-      <div class="projects-panel" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro">
-        <p class="panel-note"># built for companies and real users</p>
-        <div class="projects-grid">
-            <article class="twindow spot project-card tilt reveal zoom" style="--d:.21s"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/Banou Creation</span></div><div class="term-body"><p class="cmd-line">$ Banou Creation</p><p class="project-desc">A website for handmade crochet items sold by an American client's on his eBay shop. The client can add and remove products himself, and fully customize the front styles of every section of the home page in the backoffice.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/html5.svg" alt="" width="14" height="14" loading="lazy" decoding="async">HTML</span><span class="tag"><img class="tag-logo" src="assets/logos/css3.svg" alt="" width="14" height="14" loading="lazy" decoding="async">CSS</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span><span class="tag"><img class="tag-logo" src="assets/logos/sqlite.svg" alt="" width="14" height="14" loading="lazy" decoding="async">SQLite</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div><p class="project-takeaway"># deployed on my own Oracle private server</p><p class="project-footer"><a class="src-link live-link" href="https://crochet-by-banou.duckdns.org" target="_blank" rel="noopener noreferrer">view live ↗</a></p></div>
-                <div class="project-gallery" data-gallery>
-                    <div class="pg-stage">
-                        <button class="pg-nav pg-prev" type="button" aria-label="Image précédente">‹</button>
-                            <img class="pg-main" src="assets/banou-creation/welcome.webp" alt="Banou Creation" loading="lazy" decoding="async">
-                        <button class="pg-nav pg-next" type="button" aria-label="Image suivante">›</button>
-                        <span class="pg-count" aria-live="polite">1 / 9</span>
-                    </div>
-                    <p class="pg-caption">welcome</p>
-                    <div class="pg-thumbs" role="tablist" aria-label="Aperçus du projet">
-                        <button class="pg-thumb active" type="button" role="tab" aria-selected="true" data-src="assets/banou-creation/welcome.webp" data-label="welcome"><img src="assets/banou-creation/welcome.webp" alt="Accueil" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/about-us.webp" data-label="about us"><img src="assets/banou-creation/about-us.webp" alt="À propos" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/catalog.webp" data-label="catalog"><img src="assets/banou-creation/catalog.webp" alt="Catalogue" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/login-form.webp" data-label="backoffice · login form"><img src="assets/banou-creation/login-form.webp" alt="Connexion backoffice" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/crud-products.webp" data-label="backoffice · products"><img src="assets/banou-creation/crud-products.webp" alt="Gestion des produits" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/crud-discount.webp" data-label="backoffice · discounts"><img src="assets/banou-creation/crud-discount.webp" alt="Gestion des promotions" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/edit-content.webp" data-label="backoffice · edit content"><img src="assets/banou-creation/edit-content.webp" alt="Édition du contenu" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/edit-text-style.webp" data-label="backoffice · text style"><img src="assets/banou-creation/edit-text-style.webp" alt="Style du texte" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/banou-creation/update-bg-sections.webp" data-label="backoffice · section backgrounds"><img src="assets/banou-creation/update-bg-sections.webp" alt="Arrière-plans des sections" loading="lazy" decoding="async"></button>
-                    </div>
-                </div>
-            </article>
-            <article class="twindow spot project-card tilt reveal zoom"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/ERP for Cocorico HR</span></div><div class="term-body"><p class="cmd-line">$ ERP for Cocorico HR</p><p class="project-desc">An ERP application I'm building a local restaurant in my country. It helps the team manage their staff: employee records, schedules and day-to-day HR operations, and everything related to HR all in one place.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">TypeScript</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span><span class="tag"><img class="tag-logo" src="assets/logos/python.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Python</span><span class="tag"><img class="tag-logo" src="assets/logos/mysql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MySQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div><p class="project-takeaway"># actually in development, be available on live soon</p><p class="project-footer"><!--<a class="src-link live-link" href="#" target="_blank" rel="noopener noreferrer">view live ↗</a>--><a class="src-link" href="https://github.com/CedtT198/ERP-HR" target="_blank" rel="noopener noreferrer">view source →</a></p></div>
-                <div class="project-gallery" data-gallery>
-                    <div class="pg-stage">
-                        <button class="pg-nav pg-prev" type="button" aria-label="Image précédente">‹</button>
-                            <img class="pg-main" src="assets/erp-cocorico/dashboard.webp" alt="ERP HR Cocorico" loading="lazy" decoding="async">
-                        <button class="pg-nav pg-next" type="button" aria-label="Image suivante">›</button>
-                        <span class="pg-count" aria-live="polite">1 / 11</span>
-                    </div>
-                    <p class="pg-caption">global dashboard & homepage</p>
-                    <div class="pg-thumbs" role="tablist" aria-label="Aperçus du projet">
-                        <button class="pg-thumb active" type="button" role="tab" aria-selected="true" data-src="assets/erp-cocorico/dashboard.webp" data-label="global dashboard & homepage"><img src="assets/erp-cocorico/dashboard.webp" alt="Global dashboard & Homepage" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/emp_chart.webp" data-label="employee chart"><img src="assets/erp-cocorico/emp_chart.webp" alt="Employee chart" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/emp_management.webp" data-label="employee management section"><img src="assets/erp-cocorico/emp_management.webp" alt="Employee management" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/attendance_management.webp" data-label="attendance management section"><img src="assets/erp-cocorico/attendance_management.webp" alt="Attendance management" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/leave.webp" data-label="leave management section"><img src="assets/erp-cocorico/leave.webp" alt="Leave management" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/payroll_management.webp" data-label="payroll management section"><img src="assets/erp-cocorico/payroll_management.webp" alt="Payroll management" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/recruitment_section.webp" data-label="recruitment pipeline section"><img src="assets/erp-cocorico/recruitment_section.webp" alt="Recruitment section" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/onboarding.webp" data-label="onboarding section"><img src="assets/erp-cocorico/onboarding.webp" alt="Onboarding" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/offboarding.webp" data-label="offboarding section"><img src="assets/erp-cocorico/offboarding.webp" alt="Offboarding" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/project_management.webp" data-label="project management section"><img src="assets/erp-cocorico/project_management.webp" alt="Project management" loading="lazy" decoding="async"></button>
-                        <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-cocorico/ticket_management.webp" data-label="ticket management section"><img src="assets/erp-cocorico/ticket_management.webp" alt="Ticket management" loading="lazy" decoding="async"></button>
-                    </div>
-                </div>
-            </article>
-        </div>
-      </div>
-
-      <!-- PANEL 2 · personal projects -->
-      <div class="projects-panel" id="panel-perso" role="tabpanel" aria-labelledby="tab-perso" hidden>
-        <p class="panel-note"># side projects, experiments and learning</p>
-        <div class="projects-grid">
-          <article class="twindow spot project-card tilt reveal zoom" style="--d:.07s"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/IAM/SSO Plaftorm</span></div><div class="term-body"><p class="cmd-line">$ IAM/SSO Plaftorm</p><p class="project-desc">A multi-tenant identity and single sign-on platform for applications. A NestJS API manages developer and end-user identities, tenant membership, app roles and audit records, while Ory Hydra handles the OAuth 2.0 / OpenID Connect flows. A React dashboard lets developers configure their apps.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/react.svg" alt="" width="14" height="14" loading="lazy" decoding="async">React</span><span class="tag"><img class="tag-logo" src="assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">TypeScript</span><span class="tag"><img class="tag-logo" src="assets/logos/nestjs.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Nest</span><span class="tag"><img class="tag-logo" src="assets/logos/postgresql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">PostgreSQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/ory.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Ory Hydra</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div><p class="project-takeaway"># deployed on my own Oracle private server</p><p class="project-footer"><a class="src-link live-link" href="https://dashboard.idlink.duckdns.org/" target="_blank" rel="noopener noreferrer">view live ↗</a><a class="src-link" href="https://github.com/CedtT198/IDLink" target="_blank" rel="noopener noreferrer">view source →</a></p></div>
-            <div class="project-gallery" data-gallery>
-                <div class="pg-stage">
-                    <button class="pg-nav pg-prev" type="button" aria-label="Image précédente">‹</button>
-                        <img class="pg-main" src="assets/idlink/get-started.webp" alt="IAM/SSO Platform" loading="lazy" decoding="async">
-                    <button class="pg-nav pg-next" type="button" aria-label="Image suivante">›</button>
-                    <span class="pg-count" aria-live="polite">1 / 14</span>
-                </div>
-                <p class="pg-caption">get-started & tutorial page</p>
-                <div class="pg-thumbs" role="tablist" aria-label="Aperçus du projet">
-                    <button class="pg-thumb active" type="button" role="tab" aria-selected="true" data-src="assets/idlink/get-started.webp" data-label="get-started & tutorial page"><img src="assets/idlink/get-started.webp" alt="Accueil" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/login.webp" data-label="login"><img src="assets/idlink/login.webp" alt="Login form" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/tutorial.webp" data-label="tutorial"><img src="assets/idlink/tutorial.webp" alt="Tutorial" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/tenants.webp" data-label="tenants management"><img src="assets/idlink/tenants.webp" alt="Tenants management section" loading="lazy" decoding="async"></button>
-                    <!-- <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/tenant-set.webp" data-label="tenant settings"><img src="assets/idlink/tenant-set.webp" alt="Tenant settings" loading="lazy" decoding="async"></button> -->
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/app.webp" data-label="applications management"><img src="assets/idlink/app.webp" alt="Applications management section" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/app-set.webp" data-label="application settings"><img src="assets/idlink/app-set.webp" alt="Application settings" loading="lazy" decoding="async"></button>
-                    <!-- <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/app-set-2.webp" data-label="application settings 2"><img src="assets/idlink/app-set-2.webp" alt="Application settings 2" loading="lazy" decoding="async"></button> -->
-                    <!-- <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/app-set-3.webp" data-label="application settings 3"><img src="assets/idlink/app-set-3.webp" alt="Application settings 3" loading="lazy" decoding="async"></button> -->
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/users.webp" data-label="users management"><img src="assets/idlink/users.webp" alt="Users management section" loading="lazy" decoding="async"></button>
-                    <!-- <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/user-details.webp" data-label="user details"><img src="assets/idlink/user-details.webp" alt="User details" loading="lazy" decoding="async"></button> -->
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/login-theme.webp" data-label="edit login theme form"><img src="assets/idlink/login-theme.webp" alt="Editing login theme form" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/email-template.webp" data-label="edit email template form"><img src="assets/idlink/email-template.webp" alt="Editing email template form" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/mfa.webp" data-label="multi-factor authentication"><img src="assets/idlink/mfa.webp" alt="Multi-factor Authentication" loading="lazy" decoding="async"></button>
-                    <!-- <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/logs.webp" data-label="logs"><img src="assets/idlink/logs.webp" alt="Logs section" loading="lazy" decoding="async"></button> -->
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/log-details.webp" data-label="logs"><img src="assets/idlink/log-details.webp" alt="Logs" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/docs.webp" data-label="full documentation of the platform with multiple languages"><img src="assets/idlink/docs.webp" alt="Documentation" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/profile.webp" data-label="user profile"><img src="assets/idlink/profile.webp" alt="User profile" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/idlink/sub.webp" data-label="subscription"><img src="assets/idlink/sub.webp" alt="Subscription" loading="lazy" decoding="async"></button>
-                </div>
-            </div>
-         </article>
-          <article class="twindow spot project-card tilt reveal zoom"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/ERP for School</span></div><div class="term-body"><p class="cmd-line">$ ERP for School</p><p class="project-desc">An ERP to manage a school: students, staff, classes and administration. A project that really matters in countries in development, which still need  digitalization across many sectors.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/laravel.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Laravel</span><span class="tag"><img class="tag-logo" src="assets/logos/livewire.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Livewire</span><span class="tag"><img class="tag-logo" src="assets/logos/blade.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Blade</span><span class="tag"><img class="tag-logo" src="assets/logos/mysql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MySQL</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div><p class="project-takeaway"># actually in development, be available on live soon</p><p class="project-footer"><!-- <a class="src-link live-link" href="#" target="_blank" rel="noopener noreferrer">view live ↗</a>--><a class="src-link" href="https://github.com/CedtT198/ERP-School" target="_blank" rel="noopener noreferrer">view source →</a></p></div>
-            <div class="project-gallery" data-gallery>
-                <div class="pg-stage">
-                    <button class="pg-nav pg-prev" type="button" aria-label="Image précédente">‹</button>
-                        <img class="pg-main" src="assets/erp-school/login.webp" alt="ERP for School" loading="lazy" decoding="async">
-                    <button class="pg-nav pg-next" type="button" aria-label="Image suivante">›</button>
-                    <span class="pg-count" aria-live="polite">1 / 12</span>
-                </div>
-                <p class="pg-caption">dashboard</p>
-                <div class="pg-thumbs" role="tablist" aria-label="Aperçus du projet">
-                    <button class="pg-thumb active" type="button" role="tab" aria-selected="true" data-src="assets/erp-school/dashboard.webp" data-label="dashboard"><img src="assets/erp-school/dashboard.webp" alt="Dashboard" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/school-set.webp" data-label="school settings"><img src="assets/erp-school/school-set.webp" alt="School settings" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/classes.webp" data-label="classes management"><img src="assets/erp-school/classes.webp" alt="Classes management" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/teachers-management.webp" data-label="teachers management"><img src="assets/erp-school/teachers-management.webp" alt="Teachers management" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/students-management.webp" data-label="students management"><img src="assets/erp-school/students-management.webp" alt="Students management" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/staff-management.webp" data-label="school staff management"><img src="assets/erp-school/staff-management.webp" alt="School staff management" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/finance-management.webp" data-label="school finance management"><img src="assets/erp-school/finance-management.webp" alt="School finance management" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/supporting-stud.webp" data-label="supporting students section"><img src="assets/erp-school/supporting-stud.webp" alt="Supporting students section" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/director-section.webp" data-label="directors section (when a director logged in)"><img src="assets/erp-school/director-section.webp" alt="Directors section (when a director logged in)" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/teacher-section.webp" data-label="teachers section (when a teacher logged in)"><img src="assets/erp-school/teacher-section.webp" alt="Teachers section (when a teacher logged in)" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/parent-section.webp" data-label="parents section (when a parent logged in)"><img src="assets/erp-school/parent-section.webp" alt="Parents section (when a parent logged in)" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/family-request.webp" data-label="family can request thing"><img src="assets/erp-school/family-request.webp" alt="family form request" loading="lazy" decoding="async"></button>
-                    <button class="pg-thumb" type="button" role="tab" aria-selected="false" data-src="assets/erp-school/student-section.webp" data-label="students section (when a student logged in)"><img src="assets/erp-school/student-section.webp" alt="Students section (when a student logged in)" loading="lazy" decoding="async"></button>
-                </div>
-            </div>
-         </article>
-          <!-- <article class="twindow spot project-card tilt reveal zoom" style="--d:.14s"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/Speech-to-text</span></div><div class="term-body"><p class="cmd-line">$ Speech-to-text</p><p class="project-desc">An early fintech backend foundation for a double-entry ledger. The repository brings together a Spring Boot API, PostgreSQL schema migrations, a Docker-based PostgreSQL / Redis / Kafka development stack, and CI with integration-test infrastructure.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/react.svg" alt="" width="14" height="14" loading="lazy" decoding="async">React</span><span class="tag"><img class="tag-logo" src="assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">TypeScript</span><span class="tag"><img class="tag-logo" src="assets/logos/spring.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Spring Boot</span><span class="tag"><img class="tag-logo" src="assets/logos/mongodb.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MongoDB</span><span class="tag"><img class="tag-logo" src="assets/logos/redis.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Redis</span><span class="tag"><img class="tag-logo" src="assets/logos/googlecloud.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Google Cloud (Stt Api)</span><span class="tag"><img class="tag-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span></div><p class="project-footer"><a class="src-link live-link" href="#" target="_blank" rel="noopener noreferrer">view live ↗</a><a class="src-link" href="https://github.com/CedtT198/IDLink" target="_blank" rel="noopener noreferrer">view source →</a></p></div><div class="project-preview">replace the placeholder by: <img src="assets/projects/NAME.png" alt="Preview of the project" loading="lazy" /><span class="preview-ph">preview</span></div></article> -->
-          <article class="twindow spot project-card tilt reveal zoom" style="--d:.21s"><div class="term-bar"><span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="term-title">~/projects/Portfolio-v2</span></div><div class="term-body"><p class="cmd-line">$ Portfolio-v2</p><p class="project-desc">A website showcasin my work and personal projects.</p><div class="project-tags"><span class="tag"><img class="tag-logo" src="assets/logos/html5.svg" alt="" width="14" height="14" loading="lazy" decoding="async">HTML</span><span class="tag"><img class="tag-logo" src="assets/logos/css3.svg" alt="" width="14" height="14" loading="lazy" decoding="async">CSS</span><span class="tag"><img class="tag-logo" src="assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy" decoding="async">JavaScript</span></div></div></article>
-        </div>
-      <p class="projects-footnote reveal"># see more code on my <a href="https://github.com/CedtT198" target="_blank" rel="noopener noreferrer">GitHub →</a></p>
-      </div>
-    </section>
-
-    <!-- ============ 04 · CONTACT ============ -->
-    <section class="section container" id="contact">
-      <div class="section-head reveal">
-        <span class="section-kicker">// 04</span>
-        <h2 class="section-title">CONTACT</h2>
-        <span class="section-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="contact-card reveal zoom">
-        <div class="contact-inner">
-          <div>
-            <h3 class="contact-headline">Let's build something <span class="grad-text">solid</span>.</h3>
-            <p class="contact-lede">For opportunities, collaboration, or project questions, get in touch.</p>
-            <div class="contact-cta">
-              <p class="cta-cmd" aria-hidden="true">$ mail -s "hello" cedrictiavina426@gmail.com</p>
-              <a class="btn btn-accent btn-big magnetic" href="mailto:cedrictiavina426@gmail.com?subject=Hello">say hello →</a>
-            </div>
-          </div>
-          <div class="contact-links">
-            <a class="contact-row" href="mailto:cedrictiavina426@gmail.com"><span class="contact-key">email</span><span class="contact-val">cedrictiavina426@gmail.com</span><span class="contact-arrow" aria-hidden="true">→</span></a>
+    <section class="wrap section" id="messages">
+      <h2>Messages</h2>
+      <div class="card contact">
+        <div><p class="big">Let's build something solid.</p><p>For opportunities, collaboration, or project questions, get in touch.</p>
+          <a class="btn primary" href="mailto:cedrictiavina426@gmail.com?subject=Hello">Say hello →</a></div>
+        <div class="contact-links"><a class="contact-row" href="mailto:cedrictiavina426@gmail.com"><span class="contact-key">email</span><span class="contact-val">cedrictiavina426@gmail.com</span><span class="contact-arrow" aria-hidden="true">→</span></a>
             <a class="contact-row" href="https://github.com/CedtT198" target="_blank" rel="noopener noreferrer"><span class="contact-key">github</span><span class="contact-val">github.com/CedtT198</span><span class="contact-arrow" aria-hidden="true">→</span></a>
-            <a class="contact-row" href="https://www.linkedin.com/in/cedric-tiavina-3870332a0/" target="_blank" rel="noopener noreferrer"><span class="contact-key">linkedin</span><span class="contact-val">linkedin.com/in/cedric-tiavina-3870332a0/</span><span class="contact-arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
+            <a class="contact-row" href="https://www.linkedin.com/in/cedric-tiavina-3870332a0/" target="_blank" rel="noopener noreferrer"><span class="contact-key">linkedin</span><span class="contact-val">linkedin.com/in/cedric-tiavina-3870332a0/</span><span class="contact-arrow" aria-hidden="true">→</span></a></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer container">
-    <p class="footer-line">© <span id="year">2026</span> Cedric · no frameworks, no trackers, just files</p>
-    <p class="footer-exit" aria-hidden="true">$ exit 0</p>
-  </footer>
+  <footer class="wrap footer">© <span id="year">2026</span> Cedric · <a href="https://github.com/CedtT198" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 
-  <!-- ============ STATUS BAR ============ -->
-  <div class="statusbar" role="status" aria-label="status bar">
-    <div class="sb-side">
-      <span class="sb-open"><span class="pulse-dot" aria-hidden="true"></span>open-to-work</span>
-      <span class="sb-sep" aria-hidden="true">│</span>
-      <span class="sb-path">~/portfolio</span>
-      <span class="sb-sep hide-sm" aria-hidden="true">│</span>
-      <span class="sb-section hide-sm">§ <span id="sb-section">~</span></span>
-    </div>
-    <div class="sb-side">
-      <span class="hide-sm">cedric</span>
-      <span class="sb-sep hide-sm" aria-hidden="true">│</span>
-      <span class="sb-clock" id="sb-clock">--:--:--</span>
-    </div>
-  </div>
-
-  <!-- ============ PHOTO LIGHTBOX ============ -->
-  <dialog class="photo-modal" id="photo-modal" aria-label="Photo de Cedric">
-    <button class="photo-close" id="photo-close" type="button" aria-label="Fermer">✕</button>
-    <img id="photo-big" alt="Photo de Cedric">
+  <dialog class="modal" id="photo-modal" aria-label="Photo of Cedric">
+    <button class="close" id="photo-close" type="button" aria-label="Close">✕</button>
+    <img id="photo-big" alt="Photo of Cedric">
+  </dialog>
+  <dialog class="modal" id="viewer" aria-label="Full screen preview">
+    <button class="close" type="button" aria-label="Close">✕</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="pg-nav pg-prev" type="button" aria-label="Previous image">‹</button>
+    <button class="pg-nav pg-next" type="button" aria-label="Next image">›</button>
   </dialog>
 
-  <script src="main.js"></script>
   <script src="cv-menu.js"></script>
-  <script src="projects-tabs.js"></script>
+  <script src="app.js"></script>
   <script src="avatar-lightbox.js"></script>
 </body>
 </html>
