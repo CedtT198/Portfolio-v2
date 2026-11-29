@@ -79,6 +79,23 @@ describe('bandeau technologies', () => {
   }, { reducedMotion: 'no-preference' }));
 });
 
+describe('bandeau : tout afficher', () => {
+  for (const width of [1280, 360]) {
+    test(`un clic montre les 15 technologies, un second relance (${width} px)`, () => withPage(async (p) => {
+      await p.click('.marquee-toggle');
+      const inside = await p.$$eval('.marquee-item:not(.clone)', (all) => all.filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
+      }).length);
+      assert.equal(inside, 15);
+      assert.equal(await p.locator('.marquee-item:visible').count(), 15);
+      assert.equal(await p.getAttribute('.marquee-toggle', 'aria-expanded'), 'true');
+      await p.click('.marquee-view');
+      assert.equal(await p.getAttribute('.marquee-toggle', 'aria-expanded'), 'false');
+    }, { reducedMotion: 'no-preference', viewport: { width, height: 800 } }));
+  }
+});
+
 describe('galeries', () => {
   test('suivant, précédent, boucle', () => withPage(async (p) => {
     const g = p.locator('#game-banou');
