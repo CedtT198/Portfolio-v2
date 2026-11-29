@@ -207,3 +207,14 @@ html:has(.modal[open]) { overflow: hidden; }
 .marquee.expanded .marquee-item { margin: 0 7px; }
 .marquee.expanded .clone { display: none; }
 @media (prefers-reduced-motion: reduce) { .marquee .clone, .marquee-toggle { display: none; } .marquee-view { -webkit-mask-image: none; mask-image: none; } }
+
+/* photo à côté du nom, « open to work » sous la description */
+.hero-id { display: flex; align-items: center; gap: 24px; }
+.hero-id .avatar-btn { flex: none; }
+.hero-id h1 { min-width: 0; }
+.hero .status { margin: 16px 0 0; }
+@media (max-width: 620px) {
+  .hero-id { gap: 14px; }
+  .hero-id .avatar-btn, .hero-id .avatar-btn img { width: 68px; height: 68px; border-radius: 20px; }
+  .hero-id h1 { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+}
