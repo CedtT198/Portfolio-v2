@@ -87,13 +87,8 @@ h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; }
 .pg-thumb img { width: 100%; height: 100%; object-fit: cover; font-size: 9px; }
 
 /* profile + messages */
-.bento { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
-.full { grid-column: 1 / -1; }
 .card h3 { font-size: 1.05rem; }
 .big { font-size: 1.5rem; line-height: 1.35; font-weight: 500; margin-top: 0; }
-.path { margin: 14px 0 0; padding-left: 20px; }
-.path li { margin-bottom: 8px; color: var(--dim); }
-.path b { display: block; color: var(--text); }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .contact-links { display: grid; gap: 10px; align-content: center; min-width: 0; }
 .contact-row { display: grid; grid-template-columns: 72px minmax(0,1fr) auto; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
@@ -111,7 +106,7 @@ h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; }
 html:has(.modal[open]) { overflow: hidden; }
 
 @media (max-width: 860px) {
-  .game, .bento, .contact { grid-template-columns: minmax(0, 1fr); }
+  .game, .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
   .wrap { padding-left: 18px; padding-right: 18px; }
@@ -187,7 +182,8 @@ html:has(.modal[open]) { overflow: hidden; }
 .progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #8ab4ff, #d08cff); }
 
 /* ---------- bandeau technologies (comme le 1er design) ---------- */
-.marquee { overflow: hidden; margin-top: 48px; padding: 18px 0; border-block: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee { margin-top: 48px; padding: 18px 0 10px; border-block: 1px solid var(--line); cursor: pointer; text-align: center; }
+.marquee-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee + .section { padding-top: 48px; }
 .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
@@ -202,3 +198,12 @@ html:has(.modal[open]) { overflow: hidden; }
 
 /* liste des projets */
 .game + .game { margin-top: 28px; }
+
+/* toutes les technologies d'un coup */
+.marquee-toggle { margin-top: 10px; border: 0; background: none; color: var(--dim); font-size: 13px; }
+.marquee-toggle:hover { color: var(--text); }
+.marquee.expanded .marquee-view { -webkit-mask-image: none; mask-image: none; }
+.marquee.expanded .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; row-gap: 12px; max-width: 1160px; margin: 0 auto; padding: 0 18px; }
+.marquee.expanded .marquee-item { margin: 0 7px; }
+.marquee.expanded .clone { display: none; }
+@media (prefers-reduced-motion: reduce) { .marquee .clone, .marquee-toggle { display: none; } .marquee-view { -webkit-mask-image: none; mask-image: none; } }
