@@ -211,3 +211,6 @@ html:has(.modal[open]) { overflow: hidden; }
 .hero .hero-id { animation: none; }
 .hero .avatar-btn { box-shadow: 0 0 0 3px var(--line); }
 .hero .lead + .lead { font-size: 1.05rem; margin-top: 12px; }
+
+/* bandeau technologies sans lignes en haut et en bas */
+.marquee { border: 0; }
