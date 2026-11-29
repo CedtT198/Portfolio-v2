@@ -7,31 +7,16 @@
 
   $('#year').textContent = new Date().getFullYear();
 
-  /* ---------- hide images that fail to load (the tile keeps its gradient) ---------- */
-  $$('.tile img').forEach(function (img) {
-    var hide = function () { img.hidden = true; };
-    if (img.complete && !img.naturalWidth && img.loading !== 'lazy') hide();
-    img.addEventListener('error', hide);
-  });
-
   /* ---------- tech marquee: duplicate the items for a seamless loop ---------- */
   var track = $('#marquee-track');
   $$('.marquee-item', track).forEach(function (item) { track.appendChild(item.cloneNode(true)); });
 
-  /* ---------- library: select a project, filter by kind ---------- */
-  var tiles = $$('.tile');
-  function select(tile) {
-    tiles.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tile)); });
-    $$('.game').forEach(function (g) { g.classList.toggle('selected', g.id === tile.dataset.target); });
-  }
-  tiles.forEach(function (t) { t.addEventListener('click', function () { select(t); }); });
+  /* ---------- project list: filter by kind ---------- */
   $$('[data-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var kind = btn.dataset.filter;
       $$('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      tiles.forEach(function (t) { t.hidden = kind !== 'all' && t.dataset.kind !== kind; });
-      var current = tiles.filter(function (t) { return !t.hidden && t.getAttribute('aria-pressed') === 'true'; })[0];
-      select(current || tiles.filter(function (t) { return !t.hidden; })[0]);
+      $$('.game').forEach(function (g) { g.hidden = kind !== 'all' && g.dataset.kind !== kind; });
     });
   });
 
@@ -95,7 +80,7 @@
         observer.unobserve(e.target);
       });
     }, { threshold: 0.1 });
-    $$('.section > h2, .section-head, .shelf, .card, .footer').forEach(function (el) {
+    $$('.section > h2, .section-head, .game, .card, .footer').forEach(function (el) {
       el.classList.add('reveal');
       observer.observe(el);
     });
@@ -109,20 +94,6 @@
     };
     window.addEventListener('scroll', progress, { passive: true });
     progress();
-
-    // 3D tilt + light following the pointer on project tiles (mouse only)
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      tiles.forEach(function (t) {
-        t.addEventListener('pointermove', function (e) {
-          var r = t.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          t.style.transform = 'perspective(600px) translateY(-8px) rotateX(' + (0.5 - y) * 14 + 'deg) rotateY(' + (x - 0.5) * 14 + 'deg)';
-          t.style.setProperty('--x', x * 100 + '%');
-          t.style.setProperty('--y', y * 100 + '%');
-        });
-        t.addEventListener('pointerleave', function () { t.style.transform = ''; });
-      });
-    }
   }
 
   /* ---------- starry sky ---------- */
