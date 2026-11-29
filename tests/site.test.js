@@ -54,22 +54,22 @@ describe('theme.js', () => {
   }));
 });
 
-describe('bibliothèque', () => {
-  test('un clic sur une tuile affiche son projet', () => withPage(async (p) => {
-    await p.click('[data-target="game-idlink"]');
-    assert.equal(await p.isVisible('#game-idlink'), true);
-    assert.equal(await p.isHidden('#game-banou'), true);
+describe('liste des projets', () => {
+  test('les 5 projets sont visibles, sans tuiles de sélection', () => withPage(async (p) => {
+    assert.equal(await p.locator('.game:visible').count(), 5);
+    assert.equal(await p.locator('.tile').count(), 0);
   }));
-  test('le filtre "Personal" masque les projets d’entreprise', () => withPage(async (p) => {
-    await p.click('[data-filter="personal"]');
-    assert.equal(await p.locator('.tile:visible').count(), 3);
-    assert.equal(await p.isVisible('#game-idlink'), true);
+  test('les filtres masquent les projets de l’autre catégorie', () => withPage(async (p) => {
+    for (const [filter, n] of [['company', 2], ['personal', 3], ['all', 5]]) {
+      await p.click(`[data-filter="${filter}"]`);
+      assert.equal(await p.locator('.game:visible').count(), n, filter);
+    }
   }));
 });
 
 describe('bandeau technologies', () => {
   test('placé avant la bibliothèque, dupliqué, logos présents, défile vers la gauche', () => withPage(async (p) => {
-    assert.equal(await p.evaluate(() => document.querySelector('.marquee').nextElementSibling.id), 'library');
+    assert.equal(await p.evaluate(() => document.querySelector('.marquee').nextElementSibling.id), 'projects');
     assert.equal(await p.locator('.marquee-item').count(), 30);
     assert.equal(await p.locator('.marquee-item .mi-logo').count(), 30);
     const x = () => p.$eval('#marquee-track', (e) => e.getBoundingClientRect().x);
