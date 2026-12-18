@@ -99,3 +99,14 @@
       }
       draw(performance.now());
     }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--star').trim() || '#fff';
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        ctx.globalAlpha = .3 + .7 * (.5 + .5 * Math.sin(s.p + t / 1000 * s.s));
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
