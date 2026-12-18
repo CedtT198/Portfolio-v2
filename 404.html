@@ -86,3 +86,16 @@
     if (!c || !c.getContext) return;
     var ctx = c.getContext('2d'), stars = [], w = 0, h = 0, raf = 0;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      var r = window.devicePixelRatio || 1;
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * r; c.height = h * r;
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+      var n = Math.min(260, Math.round(w * h / 6500));
+      stars = [];
+      for (var i = 0; i < n; i++) {
+        stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28, s: .5 + Math.random() * 1.6 });
+      }
+      draw(performance.now());
+    }
