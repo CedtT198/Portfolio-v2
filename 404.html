@@ -116,3 +116,10 @@
     window.addEventListener('resize', function () { cancelAnimationFrame(raf); resize(); if (!still) raf = requestAnimationFrame(loop); });
     // redessiner quand le thème change (clair / sombre)
     new MutationObserver(function () { if (still) draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    resize();
+    if (!still) raf = requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
