@@ -79,3 +79,10 @@
       </div>
     </section>
   </main>
+  <!-- ciel étoilé (même rendu que la page d'accueil, couleur suivant le thème) -->
+  <script>
+  (function () {
+    var c = document.getElementById('stars');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d'), stars = [], w = 0, h = 0, raf = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
