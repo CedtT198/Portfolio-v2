@@ -46,3 +46,12 @@
       .nf-body { padding: 26px 22px 30px; }
       .nf-cmd { font-size: 13.5px; }
     }
+    /* animations (désactivées si l'utilisateur réduit les animations) */
+    @media (prefers-reduced-motion: no-preference) {
+      .nf-card { animation: nf-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+      .nf-caret { animation: nf-blink 1.1s step-end infinite; }
+      .nf-code { animation: nf-float 6s ease-in-out infinite; }
+      @keyframes nf-rise { from { opacity: 0; transform: translateY(28px); } }
+      @keyframes nf-blink { 50% { opacity: 0; } }
+      @keyframes nf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    }
