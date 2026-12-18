@@ -18,6 +18,7 @@
     :root[data-theme="light"] { --nf-a: #2650c7; --nf-b: #8a3ffc; --nf-err: #c8321e; }
 
     .nf { min-height: 100vh; display: grid; place-items: center; padding-block: 48px; }
+
     /* carte façon terminal */
     .nf-card { width: min(100%, 640px); padding: 0; overflow: hidden; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     .nf-bar { display: flex; align-items: center; gap: 7px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -28,11 +29,13 @@
     .nf-bar em { margin-left: 10px; font-style: normal; font-size: 13px; color: var(--dim); font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; }
 
     .nf-body { padding: 36px 36px 40px; }
+
     .nf-cmd { margin: 0; font-size: 15px; color: var(--dim); font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace; overflow-wrap: anywhere; }
     .nf-prompt { color: var(--accent); margin-right: 6px; }
     .nf-cmd b { color: var(--text); font-weight: 500; }
     .nf-err { color: var(--nf-err); }
     .nf-caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 4px; vertical-align: text-bottom; background: var(--accent); }
+
     /* gros 404 en dégradé */
     .nf-code {
       margin: 22px 0 6px; font-size: clamp(5.5rem, 24vw, 9.5rem); font-weight: 800; line-height: 1; letter-spacing: -.04em;
@@ -42,10 +45,12 @@
     }
     .nf-text { margin: 0; max-width: 34em; color: var(--dim); font-size: 1.1rem; }
     .nf-body .actions { margin-top: 28px; }
+
     @media (max-width: 620px) {
       .nf-body { padding: 26px 22px 30px; }
       .nf-cmd { font-size: 13.5px; }
     }
+
     /* animations (désactivées si l'utilisateur réduit les animations) */
     @media (prefers-reduced-motion: no-preference) {
       .nf-card { animation: nf-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
@@ -79,6 +84,7 @@
       </div>
     </section>
   </main>
+
   <!-- ciel étoilé (même rendu que la page d'accueil, couleur suivant le thème) -->
   <script>
   (function () {
